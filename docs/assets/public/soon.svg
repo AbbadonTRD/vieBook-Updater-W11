@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="116" viewBox="0 0 960 116">
+<style>
+  .bg{fill:#EEEEF3} .shade{fill:#464664;fill-opacity:.08} .b0{stop-color:#fff;stop-opacity:0} .b1{stop-color:#fff;stop-opacity:.95} .c1{stop-color:#fff;stop-opacity:1}
+  .card{fill:#FFFFFF;fill-opacity:.55;stroke:#1C1C24;stroke-opacity:.08} .t{fill:#25252A;font:600 15px 'Segoe UI Variable Text', 'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif}
+  .h{fill:#25252A;font:700 20px 'Segoe UI Variable Text', 'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif} .m{fill:#686873;font:400 12.5px 'Segoe UI Variable Text', 'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif} .s{fill:#686873;font:600 11px 'Segoe UI Variable Text', 'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif;letter-spacing:.06em}
+  .acc{fill:#5557C8} .acc2{fill:#7779D5} .track{fill:#E1E1E8} .line{stroke:#DADAE0} .done{fill:#5557C8}
+  .todo{fill:#EEEEF3;stroke:#C9C9D3} .now{fill:#EEEEF3;stroke:#5557C8} .chk{stroke:#FFFFFF}
+  .chip-p{fill:#E2E2F7} .chip-pt{fill:#4547A8} .chip-r{fill:#E4ECDC} .chip-rt{fill:#4E6B32} .chip-i{fill:#E9E9F0} .chip-it{fill:#686873}
+  .ct{font:600 11px 'Segoe UI Variable Text', 'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif}
+  @media (prefers-color-scheme: dark) {
+    .bg{fill:#1E1E20} .shade{fill:#000;fill-opacity:.04} .b1{stop-opacity:.063} .c1{stop-opacity:.09}
+    .card{fill:#FFFFFF;fill-opacity:.035;stroke:#FFFFFF;stroke-opacity:.08} .t,.h{fill:#ECECEE} .m,.s{fill:#A7A7AE}
+    .acc,.done{fill:#A7A9FF} .acc2{fill:#7779D5} .track{fill:#37373B} .line{stroke:#363638}
+    .todo{fill:#1E1E20;stroke:#4A4A50} .now{fill:#1E1E20;stroke:#A7A9FF} .chk{stroke:#1E1E20}
+    .chip-p{fill:#2E2F52} .chip-pt{fill:#C3C4FF} .chip-r{fill:#2B3524} .chip-rt{fill:#9BBE73} .chip-i{fill:#303034} .chip-it{fill:#A7A7AE}
+  }
+  .in{opacity:0;animation:in .6s ease-out forwards}
+  @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @keyframes pulse{0%{r:13;opacity:.55}100%{r:24;opacity:0}}
+  .pulse{fill:none;stroke-width:2;animation:pulse 1.8s ease-out infinite}
+  .pulse{stroke:#5557C8} @media (prefers-color-scheme: dark){.pulse{stroke:#A7A9FF}}
+</style><defs><linearGradient id="band" gradientUnits="userSpaceOnUse" x1="123.2" y1="-182.7" x2="836.8" y2="298.7"><stop offset=".5" class="b0"/><stop offset=".63" class="b1"/><stop offset=".82" class="b0"/></linearGradient><radialGradient id="core" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(960 69.6) scale(816.0 30.2)"><stop offset="0" class="c1"/><stop offset="1" class="b0"/></radialGradient><clipPath id="frame"><rect width="960" height="116" rx="12"/></clipPath></defs><g clip-path="url(#frame)"><rect class="bg" width="960" height="116"/><rect class="shade" width="960" height="116"/><rect fill="url(#band)" width="960" height="116"/><rect fill="url(#core)" width="960" height="116"/></g><g class="in" style="animation-delay:0.00s"><rect class="card" x="12" y="12" width="304" height="92" rx="10"/><text x="30" y="46" class="t" text-anchor="start">Erinnerungen</text><text x="30" y="68" class="m" text-anchor="start">Windows meldet, wenn Lernkarten fällig sind</text><rect class="chip-r" x="30" y="78" width="42" height="18" rx="9"/><text x="51" y="91" class="ct chip-rt" text-anchor="middle">Bald</text></g><g class="in" style="animation-delay:0.08s"><rect class="card" x="328" y="12" width="304" height="92" rx="10"/><text x="346" y="46" class="t" text-anchor="start">Automatische Sicherung</text><text x="346" y="68" class="m" text-anchor="start">Täglich, zum Beispiel auf OneDrive</text><rect class="chip-r" x="346" y="78" width="42" height="18" rx="9"/><text x="367" y="91" class="ct chip-rt" text-anchor="middle">Bald</text></g><g class="in" style="animation-delay:0.16s"><rect class="card" x="644" y="12" width="304" height="92" rx="10"/><text x="662" y="46" class="t" text-anchor="start">Problem melden</text><text x="662" y="68" class="m" text-anchor="start">Mit einem Klick, ohne Buchinhalte</text><rect class="chip-r" x="662" y="78" width="42" height="18" rx="9"/><text x="683" y="91" class="ct chip-rt" text-anchor="middle">Bald</text></g></svg>
