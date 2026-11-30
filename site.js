@@ -63,15 +63,16 @@
   addEventListener("resize", resize);
 })();
 
-// The privacy sentence: the words fill in reading order as you scroll. On a wide window the section is pinned and the
-// fill runs while it holds; on a phone it runs while the text crosses the middle of the screen. Each word takes its
+// The privacy sentence: the words fill in reading order as you scroll. The section is pinned and the fill runs while
+// it holds; on a very short screen (no pin) it runs while the text crosses the middle of the screen. Each word takes its
 // own share of the progress, so the fill moves smoothly through a word instead of switching it on.
 (() => {
   const section = document.querySelector("[data-words]");
   if (!section || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const text = section.querySelector(".words-text");
   const words = [...section.querySelectorAll(".w")];
-  const pinned = matchMedia("(min-width: 861px)");
+  // Pinned wherever the screen is tall enough for the three lines, phones included (style.css).
+  const pinned = { get matches() { return innerHeight >= 480; } };
   const clamp = (v) => Math.min(1, Math.max(0, v));
   let queued = false, last = -1;
   const update = () => {
@@ -112,6 +113,8 @@
   const target = (i) => scrollY + root.getBoundingClientRect().top + (root.offsetHeight - innerHeight) * (i + 0.45) / n;
 
   steps.forEach((s, i) => {
+    // The number is written out, since a hidden chapter (the phone shows only the open one) does not count.
+    s.style.setProperty("--n", `"${String(i + 1).padStart(2, "0")}"`);
     const h = s.querySelector("h3");
     const b = document.createElement("button");
     b.type = "button";
@@ -123,6 +126,12 @@
       scrollTo({ top: target(i), behavior: still ? "auto" : "smooth" });
     });
   });
+  // The phone's chapter bar: one segment per chapter, filled as the chapters pass (shown below 1024 px).
+  const bar = document.createElement("div");
+  bar.className = "ch-bar";
+  bar.setAttribute("aria-hidden", "true");
+  const segs = steps.map(() => bar.appendChild(document.createElement("i")));
+  root.querySelector(".mo-pc__steps")?.before(bar);
   if (still) return;
 
   let queued = false, wasLive = false;
@@ -138,13 +147,15 @@
     const r = root.getBoundingClientRect(), vh = innerHeight;
     // Coming in: tilted back while the section rises into the window, flat once it holds.
     const t = ease(clamp(r.top / vh));
+    const tilt = innerWidth < 1024 ? 0.5 : 1;
     frame.style.transform = t > 0.001
-      ? `perspective(1800px) translate3d(0, ${(t * 90).toFixed(1)}px, 0) rotateX(${(t * 10).toFixed(2)}deg) rotateY(${(-t * 18).toFixed(2)}deg)`
+      ? `perspective(1800px) translate3d(0, ${(t * 90 * tilt).toFixed(1)}px, 0) rotateX(${(t * 10 * tilt).toFixed(2)}deg) rotateY(${(-t * 18 * tilt).toFixed(2)}deg)`
       : "";
     const p = clamp(-r.top / Math.max(1, r.height - vh));
     const k = Math.min(n - 1, Math.floor(p * n));
     const local = p >= 1 ? 1 : clamp(p * n - k);
     steps[k].style.setProperty("--fill", local.toFixed(3));
+    segs.forEach((s, i) => s.style.setProperty("--f", i < k ? "1" : i === k ? local.toFixed(3) : "0"));
   };
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
   addEventListener("scroll", queue, { passive: true });

@@ -56,7 +56,8 @@ export function mount(el) {
     // a moment light enough for a phone says so in its module (export const phone = true: one picture
     // or one line of words, transform, filter or colour, nothing pinned that a phone cannot hold): it runs
     // there too, and only reduced motion and a card keep it still. Every other moment is still on a phone
-    const onPhone = mod.phone === true;
+    // a section can opt in for itself too (data-phone="live"), when the page gives it a phone layout of its own
+    const onPhone = mod.phone === true || el.dataset.phone === 'live';
     const why = onPhone ? (lib.reduced() ? 'reduced' : '') : lib.stillWhy();
     if (card) { el.dataset.momentStill = 'card'; html.dataset.momentsCard = [html.dataset.momentsCard, id].filter(Boolean).join(' '); console.warn(`moments: ${id} sits in a card; it stays still`); }
     else if (why) el.dataset.momentStill = why;

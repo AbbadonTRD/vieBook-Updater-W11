@@ -48,7 +48,10 @@ export default function (root, opts, lib) {
   const grid = root.querySelector('.mo-pc__grid');
   let live = false, scrubber = null, k = -1;
   const wide = () => matchMedia('(min-width: 1024px)').matches;
-  const fits = () => !lib.reduced() && wide() && innerHeight >= 640;
+  // data-phone="live": the section also pins below 1024 px (a single column: screen, progress, the open step), on
+  // any screen at least 560 px tall
+  const phone = root.dataset.phone === 'live';
+  const fits = () => !lib.reduced() && (wide() ? innerHeight >= 640 : phone && innerHeight >= 560);
   const show = i => {
     if (i === k) return;
     k = i;
