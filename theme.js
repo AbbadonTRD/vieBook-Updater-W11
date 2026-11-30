@@ -17,7 +17,9 @@
   const resolved = () => root.dataset.theme || (system.matches ? "dark" : "light");
   const paint = () => {
     const forced = root.dataset.theme;
-    sources.forEach((s) => { s.media = forced ? (forced === "dark" ? "all" : "not all") : s.dataset.media; });
+    // Only the colour-scheme part of a source's media is forced, so a width condition beside it still counts.
+    const scheme = forced === "dark" ? "(min-width: 0px)" : "(min-width: 100000px)";
+    sources.forEach((s) => { s.media = forced ? s.dataset.media.replace(/\(prefers-color-scheme:\s*dark\)/, scheme) : s.dataset.media; });
     metas.forEach((m) => {
       const dark = m.dataset.media.includes("dark");
       m.media = forced ? ((forced === "dark") === dark ? "all" : "not all") : m.dataset.media;
