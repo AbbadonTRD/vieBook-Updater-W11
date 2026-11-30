@@ -53,7 +53,8 @@
     targets();
     if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); }
   };
-  const resize = () => { scale = clamp(innerWidth / 1280, 0.45, 1.2); wake(); };
+  // The stage keeps room below the rows for the distance they drop, and no more.
+  const resize = () => { scale = clamp(innerWidth / 1280, 0.45, 1.2); stage.style.setProperty("--drop", `${Math.round(500 * scale)}px`); wake(); };
 
   // Start where the page opens, without springing in from the defaults.
   resize();

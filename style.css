@@ -68,8 +68,10 @@ a:focus-visible, input:focus-visible + label { outline: 2px solid color-mix(in s
 @media (prefers-reduced-motion: reduce) { .btn, .btn-arrow { transition: none; } }
 
 /* Hero Parallax (after Aceternity UI): a tall stage in 3D. The heading sits on the canvas; the rows of screens below
-   it start tilted back, turned and faint, and settle as you scroll (site.js). */
-.parallax { position: relative; height: 300vh; padding-top: 7rem; overflow: hidden; display: flex; flex-direction: column; perspective: 1000px; }
+   it start tilted back, turned and faint, and settle as you scroll (site.js). The stage is as tall as its content plus
+   the distance the rows drop while they settle (--drop, set by site.js), so it ends right after the last row on any
+   window height instead of leaving empty canvas below it. */
+.parallax { position: relative; padding: 7rem 0 var(--drop, 500px); overflow: hidden; display: flex; flex-direction: column; perspective: 1000px; }
 .parallax::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 900px; pointer-events: none;
   background: radial-gradient(120% 60% at 20% 0%, color-mix(in srgb, var(--accent) 14%, transparent) 0, color-mix(in srgb, var(--accent) 5%, transparent) 30%, transparent 60%); }
 .parallax-head { position: relative; z-index: 2; width: 100%; padding-block: 3rem 5rem; isolation: isolate; }
@@ -101,12 +103,12 @@ h2 { margin: 0; font: 700 clamp(32px, 4.2vw, 56px)/1.04 var(--display); letter-s
 @media (max-width: 860px) {
   /* A phone draws the bar flat: a live blur over the moving 3D rows costs every frame. */
   .bar { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--canvas); }
-  .parallax { height: 240vh; padding-top: 4rem; }
+  .parallax { padding-top: 4rem; }
   .parallax-rows { --card-w: 17rem; --card-h: 13.6rem; --gap: 2rem; }
   .parallax-head .lead { font-size: 17px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .parallax { height: auto; padding-bottom: 4rem; }
+  .parallax { padding-bottom: 4rem; }
   .parallax-rows { opacity: 1; transform: none; }
   .prow { transform: none !important; will-change: auto; }
 }
@@ -125,7 +127,11 @@ h2 { margin: 0; font: 700 clamp(32px, 4.2vw, 56px)/1.04 var(--display); letter-s
 .features .mo-pc__visual--lit { border-radius: 20px; box-shadow: inset 0 0 0 1px var(--line); }
 .features .mo-pc__visual--lit img { width: auto; height: auto; max-width: 100%; max-height: 100%; aspect-ratio: auto; object-fit: contain; border-radius: 10px; box-shadow: 0 0 0 1px var(--line), 0 24px 50px var(--shadow), 0 4px 12px var(--shadow); }
 #funktionen.is-live .mo-pc__visual.mo-pc__visual--lit { border-radius: 24px; padding: clamp(20px, 3vw, 44px); overflow: hidden; }
-main #funktionen.is-live[data-moment][data-moment] > .mo-pc__grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; align-content: center; }
+/* The chapters sit just under the bar while pinned instead of in the middle of the window, so on a tall screen the
+   spare height goes below them and the hero's last row leads straight into the heading. */
+main #funktionen.is-live[data-moment][data-moment] > .mo-pc__grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; align-content: start;
+  padding-top: calc(var(--nav, 56px) + clamp(28px, 5vh, 72px)); }
+@media (max-height: 760px) { main #funktionen.is-live[data-moment][data-moment] > .mo-pc__grid { padding-top: calc(var(--nav, 56px) + 12px); } }
 #funktionen.is-live .mo-pc__visuals { aspect-ratio: 16 / 11; max-height: calc(100svh - 160px); }
 /* Eight chapters (data-hold="3"): the stage holds for three screens, about a third of a screen of scroll per
    chapter. The titles carry no browser margin, so the closed chapters stay one compact line each. */
