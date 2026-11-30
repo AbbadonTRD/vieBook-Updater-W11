@@ -101,3 +101,6 @@ a.maintainer:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent)
 
 /* Under a journey's title the maintainer gets some air. */
 h1 + .maintainer { margin-top: 12px; }
+
+/* No sideways scrolling on any page: wide pictures, the wipe handle and the hero rows stay inside the window. */
+html, body { overflow-x: clip; }

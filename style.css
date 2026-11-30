@@ -29,6 +29,7 @@
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 64px; }
+html { overflow-x: clip; }
 body { margin: 0; background: var(--canvas); color: var(--text); font: 15px/1.55 var(--font); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 img { max-width: 100%; }
 ::selection { background: color-mix(in srgb, var(--accent) 28%, transparent); }
