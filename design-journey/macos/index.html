@@ -39,6 +39,10 @@ a:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, trans
 .hero { padding-block: 64px 36px; }
 .context { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
 h1 { margin: 0; max-width: 16ch; font: 700 clamp(34px, 5.6vw, 60px)/1.04 var(--display); letter-spacing: -.03em; text-wrap: balance; }
+/* The Mac app icon stands in the title's first line, as tall as the letters. */
+.hero h1 { display: flex; align-items: flex-start; gap: .3em; max-width: none; }
+.hero h1 > span { max-width: 16ch; }
+.hero h1 .app-icon { flex: none; width: 1em; height: 1em; margin-top: .02em; filter: drop-shadow(0 6px 14px var(--shadow)); }
 .lead { max-width: 60ch; margin: 16px 0 0; color: var(--muted); font-size: 17px; text-wrap: pretty; }
 /* The principles, as a Mac settings group. */
 .group { margin-top: 32px; background: var(--panel); border-radius: 12px; overflow: hidden; }
@@ -143,7 +147,7 @@ html:not(.js) .pin { position: static; height: auto; padding-block: 40px; }
 
 <section class="hero gutter"><div class="inner">
   <p class="context">viebBook für Mac · 2.7.0 bis 2.8.0</p>
-  <h1>Eine Mac-App, die sich wie eine anfühlt.</h1>
+  <h1><img class="app-icon" src="img/app-icon.png" alt="" width="128" height="128"><span>Eine Mac-App, die sich wie eine anfühlt.</span></h1>
     <a class="maintainer" href="https://github.com/the-shoemaker" rel="noopener"><img class="avatar" src="../../img/maintainers/the-shoemaker.jpg" alt="" width="32" height="32"><span><b>The Shoemaker</b><small>Maintainer · @the-shoemaker</small></span></a>
   <p class="lead">Kein eigener Look, sondern macOS: die Systemschrift, durchscheinende Seitenleiste, Ampelknöpfe im Fensterkopf. viebBook übernimmt die Regeln des Mac und lässt dem Buch den Platz.</p>
   <div class="group principles">
