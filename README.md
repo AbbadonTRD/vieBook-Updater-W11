@@ -6,6 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/AbbadonTRD/vieBook-Updater-W11/releases/latest"><img alt="Herunterladen" src="https://img.shields.io/badge/herunterladen-viebBook--Setup-2E3850?style=flat-square"></a>
+  <a href="https://github.com/AbbadonTRD/vieBook-Updater-W11/discussions"><img alt="Diskussionen" src="https://img.shields.io/badge/fragen_%26_ideen-Diskussionen-2E3850?style=flat-square"></a>
   <img alt="Windows 11" src="https://img.shields.io/badge/Windows-11-0078D4?style=flat-square">
 </p>
 
