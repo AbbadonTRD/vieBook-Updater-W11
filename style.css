@@ -99,6 +99,8 @@ h2 { margin: 0; font: 700 clamp(32px, 4.2vw, 56px)/1.04 var(--display); letter-s
 .pcard:hover .pcard-title, .pcard:focus-visible .pcard-title { opacity: 1; transform: none; }
 .pcard:hover img { transform: scale(1.03); }
 @media (max-width: 860px) {
+  /* A phone draws the bar flat: a live blur over the moving 3D rows costs every frame. */
+  .bar { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--canvas); }
   .parallax { height: 240vh; padding-top: 4rem; }
   .parallax-rows { --card-w: 17rem; --card-h: 13.6rem; --gap: 2rem; }
   .parallax-head .lead { font-size: 17px; }
