@@ -164,7 +164,7 @@ a:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, trans
   .stage { height: min(60svh, max(300px, calc((100vw - 32px) * .66 + 48px))); }
   .shot > img, .shot.clip video { max-height: calc(min(56svh, calc((100vw - 32px) * .66 + 48px)) - 34px); }
   /* A compact composer: the whole answer and the field fit the stage on a small phone. */
-  .composer-demo { padding: 12px; gap: 8px; }
+  .composer-demo { box-sizing: border-box; width: min(310px, 100%); padding: 12px; gap: 8px; }
   .cd-user { padding: 7px 10px; font-size: 12px; }
   .cd-answer { font-size: 12px; line-height: 1.5; }
   .cd-field { gap: 4px; padding: 7px 7px 7px 10px; }
@@ -254,7 +254,7 @@ html:not(.js) .tag.after { right: 10px; }
       <figure class="frame wipe"><div class="shot"><img class="before" src="img/03-chat-before.jpg" alt="Chat vorher"><img class="after" src="img/03-chat-after-dark.jpg" alt="Chat nachher"><i class="edge"></i><button class="knob" type="button" role="slider" aria-label="Chat: Vorher und Nachher vergleichen" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4L2.5 8L6 12M10 4l3.5 4L10 12"/></svg></button><span class="tag before">Vorher</span><span class="tag after">Nachher</span></div><figcaption>Der Chat</figcaption></figure>
       <figure class="frame"><div class="shot composer-demo" data-composer role="img" aria-label="Die Chat-Eingabe, während die KI antwortet: ihr Rand läuft schnell und leuchtet">
         <div class="cd-user">Was ist der Unterschied zwischen Haftpflicht und Hausrat?</div>
-        <div class="cd-answer"><span class="cd-full" aria-hidden="true">Die Haftpflicht zahlt, wenn du anderen einen Schaden zufügst, zum Beispiel wenn dein Velo ein Auto zerkratzt. Die Hausratversicherung zahlt, wenn deine eigenen Sachen beschädigt oder gestohlen werden. Im Buch steht das auf Seite 84.</span><span data-answer>Die Haftpflicht zahlt, wenn du anderen einen Schaden zufügst, zum Beispiel wenn dein Velo ein Auto zerkratzt. Die Hausratversicherung zahlt, wenn deine eigenen Sachen beschädigt oder gestohlen werden. Im Buch steht das auf Seite 84.</span></div>
+        <div class="cd-answer"><span class="cd-full" aria-hidden="true">Die Haftpflicht zahlt, wenn du anderen einen Schaden zufügst, etwa wenn dein Velo ein Auto zerkratzt. Die Hausratversicherung zahlt für deine eigenen Sachen. Im Buch auf Seite 84.</span><span data-answer>Die Haftpflicht zahlt, wenn du anderen einen Schaden zufügst, etwa wenn dein Velo ein Auto zerkratzt. Die Hausratversicherung zahlt für deine eigenen Sachen. Im Buch auf Seite 84.</span></div>
         <div class="cd-field answering"><span class="cd-chip">Kapitel 4.2 · Privathaftpflicht deckt Schäden an Dritten</span><span class="cd-placeholder">Frage zu den Stellen …</span>
           <span class="cd-row"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="1.5" width="5" height="8.5" rx="2.5"/><path d="M3 7.5a5 5 0 0 0 10 0M8 12.5V15"/></svg><span class="cd-send"><i></i></span></span></div>
       </div><figcaption>Die Eingabe, während die KI antwortet</figcaption></figure>
