@@ -1,0 +1,90 @@
+/* Shared by the design journeys: the site's tokens, its bar, the metal buttons and the footer, so every page of
+   viebBook's site carries the same top line and the same buttons. The main page has them in style.css. */
+/* viebBook site: what every platform shares (mac/Sources/ViebBookApp/Theme.swift): canvas, panel, tile, text, muted
+   text, hairlines and the indigo accent, light and dark following the system. No metal (that is viebBook for Windows),
+   nothing from NEVER.md. */
+/* Geist (OFL, fonts/OFL.txt), served from this site: no font request leaves for another host. */
+@font-face { font-family: "Geist"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url(fonts/geist-latin-wght-normal.woff2) format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Geist"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url(fonts/geist-latin-ext-wght-normal.woff2) format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+:root {
+  --canvas: #FAFAFC; --panel: #F0F0F4; --raised: #FFFFFF; --tile: #E4E4ED; --text: #25252A; --muted: #686873;
+  --line: rgba(37, 37, 42, .09); --track: rgba(37, 37, 42, .12); --accent: #5557C8; --on-accent: #FFFFFF;
+  --shadow: rgba(18, 18, 24, .16); --raised-shadow: 0 1px 2px rgba(18, 18, 24, .10), 0 2px 6px rgba(18, 18, 24, .06);
+  --metal-silver: #DADAE2;
+  --font: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --canvas: #19191B; --panel: #232325; --raised: #2C2C2F; --tile: #36363B; --text: #ECECEE; --muted: #A7A7AE;
+  --line: rgba(236, 236, 238, .09); --track: rgba(236, 236, 238, .12); --accent: #A7A9FF; --on-accent: #19191B;
+  --shadow: rgba(0, 0, 0, .55); --raised-shadow: 0 1px 2px rgba(0, 0, 0, .35); --metal-silver: #4A4A52; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --canvas: #19191B; --panel: #232325; --raised: #2C2C2F; --tile: #36363B; --text: #ECECEE; --muted: #A7A7AE;
+  --line: rgba(236, 236, 238, .09); --track: rgba(236, 236, 238, .12); --accent: #A7A9FF; --on-accent: #19191B;
+  --shadow: rgba(0, 0, 0, .55); --raised-shadow: 0 1px 2px rgba(0, 0, 0, .35); --metal-silver: #4A4A52; color-scheme: dark; }
+
+.site-bar *, .site-foot * { box-sizing: border-box; }
+.site-bar .inner, .site-foot.inner { max-width: 1120px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.site-bar a, .site-foot a { color: inherit; text-decoration: none; }
+.icon { display: inline-block; width: 16px; height: 16px; flex: none; background: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+.icon.chev { width: 7px; height: 12px; --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 12'%3E%3Cpath d='M1.2 1.2L5.8 6L1.2 10.8' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+/* The bar: frosted canvas like the app's toolbar. */
+/* The bar and the footer keep the site's type on the journeys too, which set their platform's own font. */
+.site-bar, .site-foot { font-family: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif; }
+.site-bar { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--canvas) 78%, transparent); -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6); border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top, 0px); }
+.site-bar .inner { height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; }
+.brand img { border-radius: 7px; }
+.site-bar nav { display: flex; align-items: center; gap: 22px; font-size: 14px; color: var(--muted); }
+.site-bar nav a:not(.btn):hover { color: var(--text); }
+.site-bar nav { gap: 18px; }
+.site-bar .btn:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 75%, transparent); outline-offset: 3px; }
+.btn.small { min-height: 34px; }
+@media (max-width: 720px) { .site-bar nav a:not(.btn) { display: none; } .site-bar nav { gap: 8px; } }
+
+/* Buttons as in viebBook's metal look (viebbook-metal skill, the app's .text-action): words, no ground. The main word
+   in 600 and the text colour, the others in 400 and the muted colour, turning to the text colour when pointed at. A
+   word that takes you on carries the drawn arrow, which steps 3px forward on hover. Tall enough to tap (44px). */
+.btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 6px; margin: 0 -6px; border: 0; border-radius: 8px; background: none;
+  font: inherit; font-size: 15px; font-weight: 400; line-height: 1; white-space: nowrap; color: var(--muted); cursor: pointer; transition: color 120ms ease, transform 100ms ease; }
+.btn.primary { font-weight: 600; color: var(--text); }
+.btn:hover, .btn:focus-visible { color: var(--text); }
+.btn:active { transform: scale(.97); }
+.btn:focus-visible { outline: none; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.btn.small { font-size: 14px; }
+.btn.large { font-size: 17px; }
+.btn-arrow { flex: none; width: .86em; height: .86em; margin-left: -1px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform 160ms var(--ease); }
+.btn:hover .btn-arrow, .btn:focus-visible .btn-arrow { transform: translateX(3px); }
+@media (prefers-reduced-motion: reduce) { .btn, .btn-arrow { transition: none; } }
+.site-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 28px calc(44px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.site-foot .links { display: flex; flex-wrap: wrap; gap: 0 18px; }
+.site-foot .links a { display: inline-flex; align-items: center; min-height: 44px; }
+.site-foot a:hover { color: var(--text); }
+
+/* The light and dark switch (theme.js): a small track with a knob that springs across, a sun on light and a moon on
+   dark. The whole 44 px row is the button. */
+.theme-toggle { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; margin-left: 4px; border: 0; background: none; color: var(--text); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.tt-track { position: relative; width: 46px; height: 26px; border-radius: 13px; background: color-mix(in srgb, var(--text) 8%, transparent);
+  box-shadow: inset 0 0 0 1px var(--line); transition: background-color 240ms ease; }
+.theme-toggle:hover .tt-track { background: color-mix(in srgb, var(--text) 13%, transparent); }
+.theme-toggle:focus-visible { outline: none; }
+.theme-toggle:focus-visible .tt-track { outline: 2px solid color-mix(in srgb, var(--accent) 75%, transparent); outline-offset: 3px; }
+.tt-knob { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: var(--raised);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .2), 0 2px 6px rgba(0, 0, 0, .1); transition: transform 460ms cubic-bezier(.3, 1.45, .5, 1); }
+.theme-toggle:active .tt-knob { width: 23px; }
+.theme-toggle[aria-checked="true"] .tt-knob { transform: translateX(20px); background: color-mix(in srgb, var(--text) 26%, var(--canvas)); }
+.theme-toggle[aria-checked="true"]:active .tt-knob { transform: translateX(17px); }
+.tt-knob svg { grid-area: 1 / 1; width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+  transition: opacity 220ms ease, transform 460ms cubic-bezier(.3, 1.45, .5, 1); }
+.tt-moon { opacity: 0; transform: rotate(-80deg) scale(.5); }
+.theme-toggle[aria-checked="true"] .tt-sun { opacity: 0; transform: rotate(80deg) scale(.5); }
+.theme-toggle[aria-checked="true"] .tt-moon { opacity: 1; transform: none; }
+/* The switch's circle: the new theme is drawn over the old one, which stays still underneath. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+@media (prefers-reduced-motion: reduce) { .tt-knob, .tt-knob svg, .tt-track { transition: none; } }

@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="de" data-type="software">
+<head>
+<meta charset="utf-8">
+<script>try{var t=localStorage.getItem("viebbook-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>viebBook</title>
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<meta name="description" content="Lehrmittel offline lesen, Aufgaben lösen und gezielt lernen. Für Mac, Windows und Android.">
+<meta name="theme-color" content="#FAFAFC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#19191B" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="img/viebbook-icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="assets/moments/pinned-chapters/moment.css">
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js"><link rel="modulepreload" href="assets/moments/lib.js"><link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+<header class="bar">
+  <div class="inner">
+    <a class="brand" href="#top"><img src="img/viebbook-icon.svg" alt="" width="28" height="28">viebBook</a>
+    <nav aria-label="Seite">
+      <a href="#funktionen">Funktionen</a>
+      <a href="#daten">Daten</a>
+      <a class="btn small" href="#design">Design</a>
+      <a class="btn primary small" href="#laden">Laden</a>
+      <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dunkles Design" title="Hell oder dunkel" data-theme-toggle>
+        <span class="tt-track"><span class="tt-knob">
+          <svg class="tt-sun" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="2.3"/><path d="M6 .9v1.2M6 9.9v1.2M.9 6h1.2M9.9 6h1.2M2.4 2.4l.85.85M8.75 8.75l.85.85M2.4 9.6l.85-.85M8.75 3.25l.85-.85"/></svg>
+          <svg class="tt-moon" viewBox="0 0 12 12" aria-hidden="true"><path d="M10.2 7.4A4.4 4.4 0 0 1 4.6 1.8a4.4 4.4 0 1 0 5.6 5.6Z"/></svg>
+        </span></span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero Parallax (after Aceternity UI's Hero Parallax): three rows of real app screens. They start tilted back,
+       turned and faint above the heading, then settle flat as you scroll while the rows slide apart; site.js drives it
+       with the component's springs. -->
+  <section class="parallax" data-parallax>
+    <div class="parallax-head inner">
+      <h1>Der Reader für deine Schulbücher.<br>Offline. Ohne Ablenkung.</h1>
+      <p class="lead">Ein schneller Reader für deine Schulbücher auf Mac, Windows und Android. Lies, löse Aufgaben, markiere, mach Notizen und lerne mit Lernkarten und Probeprüfungen, alles lokal auf deinem Gerät.</p>
+      <div class="actions">
+        <a class="btn primary large" href="#laden">viebBook laden<svg class="btn-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.4 6H10.2M6.9 2.7L10.2 6L6.9 9.3"/></svg></a>
+        <a class="btn large" href="#funktionen">Funktionen ansehen</a>
+      </div>
+    </div>
+    <div class="parallax-rows" aria-label="Bildschirme aus viebBook">
+      <div class="prow" data-dir="1">
+        <a class="pcard" tabindex="-1" href="#funktionen"><img src="shots/dashboard.jpg" alt="Übersicht auf dem Mac" width="600" height="480" loading="eager" decoding="async"><span class="pcard-title">Übersicht auf dem Mac</span></a>
+        <a class="pcard" tabindex="-1" href="#funktionen"><img src="shots/reader.jpg" alt="Buchseite auf dem Mac" width="600" height="480" loading="eager" decoding="async"><span class="pcard-title">Buchseite auf dem Mac</span></a>
+        <a class="pcard" tabindex="-1" href="#funktionen"><img src="shots/learning.jpg" alt="Lernblatt auf dem Mac" width="600" height="480" loading="eager" decoding="async"><span class="pcard-title">Lernblatt auf dem Mac</span></a>
+        <a class="pcard" tabindex="-1" href="#funktionen"><img src="shots/settings-ai.jpg" alt="KI-Assistent auf dem Mac" width="600" height="480" loading="eager" decoding="async"><span class="pcard-title">KI-Assistent auf dem Mac</span></a>
+        <a class="pcard" tabindex="-1" href="#laden"><img src="shots/win-dashboard-dark.jpg" alt="Übersicht unter Windows" width="600" height="480" loading="eager" decoding="async"><span class="pcard-title">Übersicht unter Windows</span></a>
+      </div>
+      <div class="prow forward" data-dir="-1">
+        <a class="pcard" tabindex="-1" href="#funktionen"><img src="shots/win-lernblatt-light.jpg" alt="Lernblatt unter Windows" width="600" height="480" loading="eager" decoding="async"><span class="pcard-title">Lernblatt unter Windows</span></a>
+        <a class="pcard" tabindex="-1" href="#funktionen"><img src="shots/win-scene-dark.jpg" alt="Interaktives 3D-Modell" width="600" height="480" loading="eager" decoding="async"><span class="pcard-title">Interaktives 3D-Modell</span></a>
+        <a class="pcard" tabindex="-1" href="#funktionen"><img src="shots/win-chart-light.jpg" alt="Diagramm aus dem Buch" width="600" height="480" loading="eager" decoding="async"><span class="pcard-title">Diagramm aus dem Buch</span></a>
+        <a class="pcard" tabindex="-1" href="#funktionen"><img src="shots/win-exam-dark.jpg" alt="Probeprüfung mit Note" width="600" height="480" loading="eager" decoding="async"><span class="pcard-title">Probeprüfung mit Note</span></a>
+        <a class="pcard" tabindex="-1" href="#funktionen"><img src="shots/win-settings-ai-light.jpg" alt="KI-Assistent unter Windows" width="600" height="480" loading="eager" decoding="async"><span class="pcard-title">KI-Assistent unter Windows</span></a>
+      </div>
+      <div class="prow" data-dir="1">
+        <a class="pcard" tabindex="-1" href="#laden"><img src="shots/win-onboarding-dark.jpg" alt="Erster Start unter Windows" width="600" height="480" loading="eager" decoding="async"><span class="pcard-title">Erster Start unter Windows</span></a>
+        <a class="pcard" tabindex="-1" href="#funktionen"><img src="shots/win-stats-dark.jpg" alt="Lernstatistik" width="600" height="480" loading="eager" decoding="async"><span class="pcard-title">Lernstatistik</span></a>
+        <a class="pcard" tabindex="-1" href="#design"><img src="shots/win-accents-dark.jpg" alt="Acht Akzentfarben" width="600" height="480" loading="eager" decoding="async"><span class="pcard-title">Acht Akzentfarben</span></a>
+        <a class="pcard" tabindex="-1" href="#design"><img src="shots/win-preview-dark.jpg" alt="Live-Vorschau der Darstellung" width="600" height="480" loading="eager" decoding="async"><span class="pcard-title">Live-Vorschau der Darstellung</span></a>
+        <a class="pcard" tabindex="-1" href="#design"><img src="shots/win-about-dark.jpg" alt="Über viebBook" width="600" height="480" loading="eager" decoding="async"><span class="pcard-title">Über viebBook</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- pinned-chapters (design-taste-frontend, references/moments.md): two screens; four steps open one at a time
+       beside one frame that changes to each step's screen. Mounted by assets/moments/moments.js. -->
+  <section class="features" id="funktionen" data-moment="pinned-chapters" data-hold="3" aria-labelledby="funktionen-h">
+    <div class="inner mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="funktionen-h">Alles für den Schulalltag.</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>Deine Bibliothek, offline</h3>
+            <p>Alle Bücher, Antworten und Notizen aus beook, auch ohne Internet. Die Übersicht zeigt, wo du stehst.</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit"><picture><source srcset="shots/win-dashboard-dark.jpg" media="(prefers-color-scheme: dark)"><img src="shots/win-dashboard-light.jpg" alt="Die Übersicht mit zuletzt besuchten Büchern und Lernstatistik" width="1600" height="1025" loading="lazy"></picture></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Lesen wie im Buch</h3>
+            <p>Kapitel, Glossar und Randbegriffe wie gedruckt. Markiere Stellen, schreib Notizen und löse die Aufgaben auf der Seite.</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit"><picture><img src="shots/reader.jpg" alt="Eine Buchseite mit Inhaltsverzeichnis und Randbegriffen" width="1280" height="807" loading="lazy"></picture></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Frag die KI zum Buch</h3>
+            <p>Sie sucht in deinen Büchern und nennt dir die Seite. Läuft mit deinem ChatGPT- oder Claude-Abo, ohne API-Schlüssel.</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit is-tall"><picture><img src="shots/win-chat-dark.jpg" alt="Eine Frage an die KI mit Antwort und Seitenangabe" width="360" height="760" loading="lazy"></picture></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Ein Lernset aus deinen Zielen</h3>
+            <p>Aus Lernzielen, einem PDF oder einem Foto wird ein Lernblatt. Jedes Ziel ist mit der Stelle im Buch verlinkt.</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit"><picture><source srcset="shots/win-lernblatt-dark.jpg" media="(prefers-color-scheme: dark)"><img src="shots/win-lernblatt-light.jpg" alt="Ein Lernblatt mit Lernzielen und verlinkten Buchstellen" width="1600" height="1025" loading="lazy"></picture></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Sehen, wie es funktioniert</h3>
+            <p>Interaktive 3D-Modelle zu deinen Lernzielen. Teile anklicken, Regler schieben, Abläufe abspielen.</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit"><picture><source srcset="shots/win-scene-dark.jpg" media="(prefers-color-scheme: dark)"><img src="shots/win-scene-light.jpg" alt="Ein interaktives 3D-Modell mit Reglern" width="1600" height="1025" loading="lazy"></picture></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Zahlen mit Zeitregler</h3>
+            <p>Entwicklungen als Diagramm, mit einem Regler durch die Jahre. Werte aus dem Buch sind verlinkt, Beispielwerte gekennzeichnet.</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit"><picture><source srcset="shots/win-chart-dark.jpg" media="(prefers-color-scheme: dark)"><img src="shots/win-chart-light.jpg" alt="Ein Diagramm mit Zeitregler" width="1440" height="900" loading="lazy"></picture></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Probeprüfung mit Note</h3>
+            <p>Probeprüfungen mit Punkten und einer geschätzten Schweizer Note. Die KI erklärt den Weg, nicht die Lösung.</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit"><picture><source srcset="shots/win-exam-dark.jpg" media="(prefers-color-scheme: dark)"><img src="shots/win-exam-light.jpg" alt="Eine Probeprüfung mit Punkten und Note" width="1600" height="1025" loading="lazy"></picture></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Wissen, wo du stehst</h3>
+            <p>Die Lernstatistik zeigt pro Buch, wie viele Seiten du besucht und wie viele Aufgaben du richtig gelöst hast.</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit"><picture><img src="shots/win-stats-dark.jpg" alt="Die Lernstatistik mit Fortschritt pro Buch" width="1600" height="1025" loading="lazy"></picture></figure>
+          </li>
+        </ol>
+      </div>
+      <div class="mo-pc__visuals"></div>
+    </div>
+  </section>
+
+  <!-- The privacy promise in three lines; their words light up as you scroll past. -->
+  <section id="daten" class="words" data-words>
+    <div class="words-pin">
+      <div class="inner">
+        <p class="words-text" aria-label="Kein Konto. Keine Cloud-Pflicht. Alles auf deinem Gerät.">
+          <span class="line"><span class="w">Kein</span> <span class="w">Konto.</span></span>
+          <span class="line"><span class="w">Keine</span> <span class="w">Cloud-Pflicht.</span></span>
+          <span class="line"><span class="w">Alles</span> <span class="w">auf</span> <span class="w">deinem</span> <span class="w">Gerät.</span></span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- The close, as big as the hero: a 3D marquee of real screens (after Aceternity UI) drifts behind the download. -->
+  <!-- The download holds: the section is taller than the screen and its stage stays pinned for about one and a half
+       screens, so viebBook laden is not scrolled past by accident. -->
+  <section id="laden" class="finale" data-finale>
+    <div class="finale-stage">
+      <div class="marquee" aria-hidden="true">
+        <div class="mq-plane">
+            <div class="mq-col"><img src="shots/win-lernblatt-light.jpg" alt="" decoding="async"><img src="shots/dashboard.jpg" alt="" decoding="async"><img src="shots/win-exam-dark.jpg" alt="" decoding="async"><img src="shots/win-preview-dark.jpg" alt="" decoding="async"><img src="shots/win-lernblatt-light.jpg" alt="" decoding="async"><img src="shots/dashboard.jpg" alt="" decoding="async"><img src="shots/win-exam-dark.jpg" alt="" decoding="async"><img src="shots/win-preview-dark.jpg" alt="" decoding="async"></div>
+            <div class="mq-col"><img src="shots/win-scene-dark.jpg" alt="" decoding="async"><img src="shots/win-stats-dark.jpg" alt="" decoding="async"><img src="shots/reader.jpg" alt="" decoding="async"><img src="shots/win-chart-light.jpg" alt="" decoding="async"><img src="shots/win-scene-dark.jpg" alt="" decoding="async"><img src="shots/win-stats-dark.jpg" alt="" decoding="async"><img src="shots/reader.jpg" alt="" decoding="async"><img src="shots/win-chart-light.jpg" alt="" decoding="async"></div>
+            <div class="mq-col"><img src="shots/win-onboarding-dark.jpg" alt="" decoding="async"><img src="shots/win-settings-ai-light.jpg" alt="" decoding="async"><img src="shots/learning.jpg" alt="" decoding="async"><img src="shots/win-dashboard-light.jpg" alt="" decoding="async"><img src="shots/win-onboarding-dark.jpg" alt="" decoding="async"><img src="shots/win-settings-ai-light.jpg" alt="" decoding="async"><img src="shots/learning.jpg" alt="" decoding="async"><img src="shots/win-dashboard-light.jpg" alt="" decoding="async"></div>
+            <div class="mq-col"><img src="shots/settings-ai.jpg" alt="" decoding="async"><img src="shots/win-about-dark.jpg" alt="" decoding="async"><img src="shots/win-accents-dark.jpg" alt="" decoding="async"><img src="shots/win-exam-light.jpg" alt="" decoding="async"><img src="shots/settings-ai.jpg" alt="" decoding="async"><img src="shots/win-about-dark.jpg" alt="" decoding="async"><img src="shots/win-accents-dark.jpg" alt="" decoding="async"><img src="shots/win-exam-light.jpg" alt="" decoding="async"></div>
+        </div>
+      </div>
+      <div class="finale-veil" aria-hidden="true"></div>
+      <div class="inner finale-body">
+        <img class="finale-icon" data-rise src="img/viebbook-icon.svg" alt="" width="72" height="72">
+        <h2 data-rise>viebBook laden.</h2>
+        <p class="lead" data-rise>Kostenlos und ohne Konto.</p>
+        <ul class="platforms">
+          <li data-rise><span><b>Mac</b><small>macOS 14 oder neuer · Apple silicon</small></span><a class="btn" href="https://github.com/the-shoemaker/viebBook-updates/releases/tag/v2.8.0">Laden<svg class="btn-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.4 6H10.2M6.9 2.7L10.2 6L6.9 9.3"/></svg></a></li>
+          <li data-rise><span><b>Windows</b><small>Windows 11 · Installer mit automatischen Updates</small></span><a class="btn primary" href="https://github.com/AbbadonTRD/vieBook-Updater-W11/releases/latest">Installer laden<svg class="btn-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.4 6H10.2M6.9 2.7L10.2 6L6.9 9.3"/></svg></a></li>
+          <li data-rise><span><b>Android</b><small>Android 10 oder neuer</small></span><a class="btn" href="https://github.com/the-shoemaker/viebBook-updates/releases/tag/android-v2.8.0">Laden<svg class="btn-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.4 6H10.2M6.9 2.7L10.2 6L6.9 9.3"/></svg></a></li>
+        </ul>
+        <button class="mq-pause" type="button" aria-pressed="false">Bewegung anhalten</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="design" class="inner journeys-wrap">
+    <h2>Design Journeys für Mac und Windows.</h2>
+    <div class="journeys">
+      <a class="journey" href="design-journey/macos/">
+        <img src="shots/dashboard.jpg" alt="" loading="lazy">
+        <span class="journey-text"><b>Design Journey für macOS</b><small>Nativ, durchscheinend, Systemschrift · Maintainer: The Shoemaker</small></span>
+      </a>
+      <a class="journey" href="design-journey/windows/">
+        <img src="shots/win-stats-dark.jpg" alt="" loading="lazy">
+        <span class="journey-text"><b>Design Journey für Windows</b><small>Metall, Akzentfarben, Live-Vorschau · Maintainer: DonT</small></span>
+      </a>
+    </div>
+    <div class="actions"><a class="btn large" href="design-journey/">Alle Design Journeys<svg class="btn-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.4 6H10.2M6.9 2.7L10.2 6L6.9 9.3"/></svg></a></div>
+  </section>
+</main>
+
+<footer class="foot inner">
+  <span>viebBook · ein Projekt von viebCollectiev</span>
+  <span class="links">
+    <a href="https://github.com/the-shoemaker/viebBook-updates/releases">Mac und Android: Versionen</a>
+    <a href="https://github.com/AbbadonTRD/vieBook-Updater-W11/releases">Windows: Versionen</a>
+  </span>
+</footer>
+
+<script src="site.js" defer></script>
+<script type="module" src="assets/moments/moments.js"></script>
+<script src="theme.js" defer></script>
+</body>
+</html>
