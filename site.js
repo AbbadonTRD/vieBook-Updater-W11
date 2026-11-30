@@ -136,6 +136,22 @@
     const tallest = Math.max(...steps.map((s) => s.offsetHeight));
     steps.forEach((s) => { s.style.minHeight = `${tallest}px`; });
   };
+  // Desktop stage: every open chapter gets the room of the longest text, so the list ends on the same line for every
+  // chapter and the screen's bottom edge can sit on it (style.css).
+  const room = () => {
+    const texts = [...root.querySelectorAll(".mo-pc__p-in")];
+    root.style.setProperty("--p-max", `${Math.max(0, ...texts.map((t) => t.scrollHeight))}px`);
+    // The screen spans at most from the heading to the end of the list, and its bottom edge sits on that end.
+    const col = root.querySelector(".mo-pc__text"), list = root.querySelector(".mo-pc__steps");
+    if (!col || !list) return;
+    const c = col.getBoundingClientRect(), l = list.getBoundingClientRect();
+    root.style.setProperty("--list-h", `${Math.round(l.bottom - c.top)}px`);
+    root.style.setProperty("--list-tail", `${Math.max(0, Math.round(c.bottom - l.bottom))}px`);
+  };
+  new MutationObserver(() => requestAnimationFrame(room)).observe(root, { attributes: true, attributeFilter: ["class"] });
+  addEventListener("resize", room);
+  room();
+  document.fonts?.ready.then(room);
   root.querySelectorAll("img").forEach((img) => img.complete || img.addEventListener("load", cards, { once: true }));
   addEventListener("resize", cards);
   new MutationObserver(cards).observe(root, { attributes: true, attributeFilter: ["class"] });
