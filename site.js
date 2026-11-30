@@ -115,6 +115,7 @@
   steps.forEach((s, i) => {
     // The number is written out, since a hidden chapter (the phone shows only the open one) does not count.
     s.style.setProperty("--n", `"${String(i + 1).padStart(2, "0")}"`);
+    s.style.setProperty("--i", String(i));   // the phone's card stack: each card sticks a little lower
     const h = s.querySelector("h3");
     const b = document.createElement("button");
     b.type = "button";
@@ -126,12 +127,6 @@
       scrollTo({ top: target(i), behavior: still ? "auto" : "smooth" });
     });
   });
-  // The phone's chapter bar: one segment per chapter, filled as the chapters pass (shown below 1024 px).
-  const bar = document.createElement("div");
-  bar.className = "ch-bar";
-  bar.setAttribute("aria-hidden", "true");
-  const segs = steps.map(() => bar.appendChild(document.createElement("i")));
-  root.querySelector(".mo-pc__steps")?.before(bar);
   if (still) return;
 
   let queued = false, wasLive = false;
@@ -155,7 +150,6 @@
     const k = Math.min(n - 1, Math.floor(p * n));
     const local = p >= 1 ? 1 : clamp(p * n - k);
     steps[k].style.setProperty("--fill", local.toFixed(3));
-    segs.forEach((s, i) => s.style.setProperty("--f", i < k ? "1" : i === k ? local.toFixed(3) : "0"));
   };
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
   addEventListener("scroll", queue, { passive: true });
