@@ -127,6 +127,20 @@
       scrollTo({ top: target(i), behavior: still ? "auto" : "smooth" });
     });
   });
+  // Phone card stack: every card gets the height of the tallest, so a card always covers the one under it whole and
+  // no earlier card shows below a shorter one.
+  const cards = () => {
+    steps.forEach((s) => { s.style.minHeight = ""; });
+    if (root.classList.contains("is-live") || innerWidth >= 1024) return;
+    const tallest = Math.max(...steps.map((s) => s.offsetHeight));
+    steps.forEach((s) => { s.style.minHeight = `${tallest}px`; });
+  };
+  root.querySelectorAll("img").forEach((img) => img.complete || img.addEventListener("load", cards, { once: true }));
+  addEventListener("resize", cards);
+  new MutationObserver(cards).observe(root, { attributes: true, attributeFilter: ["class"] });
+  cards();
+  document.fonts?.ready.then(cards);
+
   if (still) return;
 
   let queued = false, wasLive = false;

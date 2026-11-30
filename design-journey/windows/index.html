@@ -14,17 +14,17 @@
 :root {
   --ground: #E8E8ED; --text: #25252A; --muted: #686873; --line: rgba(37,37,42,.09); --track: rgba(37,37,42,.12);
   --sheen: rgba(255,255,255,.85); --core: rgba(255,255,255,.7); --shade: rgba(120,120,140,.06);
-  --accent: #5557C8; --frame: rgba(20,20,40,.18); --tag: rgba(255,255,255,.9); --tag-text: #25252A;
+  --accent: #5557C8; --cd-blue: #639BB1; --frame: rgba(20,20,40,.18); --tag: rgba(255,255,255,.9); --tag-text: #25252A;
   --sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Inter, sans-serif;
   --display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, Inter, sans-serif;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --ground: #1C1C1E; --text: #ECECEE; --muted: #A7A7AE; --line: rgba(236,236,238,.09); --track: rgba(236,236,238,.12);
-  --sheen: rgba(255,255,255,.07); --core: rgba(255,255,255,.06); --shade: rgba(0,0,0,.18); --accent: #A7A9FF;
+  --sheen: rgba(255,255,255,.07); --core: rgba(255,255,255,.06); --shade: rgba(0,0,0,.18); --accent: #A7A9FF; --cd-blue: #8BBBCF;
   --frame: rgba(0,0,0,.55); --tag: rgba(28,28,30,.88); --tag-text: #ECECEE; color-scheme: dark } }
 :root[data-theme="dark"] {
   --ground: #1C1C1E; --text: #ECECEE; --muted: #A7A7AE; --line: rgba(236,236,238,.09); --track: rgba(236,236,238,.12);
-  --sheen: rgba(255,255,255,.07); --core: rgba(255,255,255,.06); --shade: rgba(0,0,0,.18); --accent: #A7A9FF;
+  --sheen: rgba(255,255,255,.07); --core: rgba(255,255,255,.06); --shade: rgba(0,0,0,.18); --accent: #A7A9FF; --cd-blue: #8BBBCF;
   --frame: rgba(0,0,0,.55); --tag: rgba(28,28,30,.88); --tag-text: #ECECEE; color-scheme: dark }
 
 body {
@@ -83,20 +83,57 @@ h2 { margin: 8px 0 0; font: 700 clamp(24px, 3vw, 32px)/1.15 var(--display); lett
 .stage { position: relative; height: min(72vh, 640px); min-width: 0; }
 .frame { position: absolute; inset: 0; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
   opacity: 0; transform: translateY(28px) scale(.98); transition: opacity 520ms ease, transform 640ms cubic-bezier(.2,.7,.2,1); pointer-events: none; }
-.frame.on { opacity: 1; transform: none; }
+.frame.on { opacity: 1; transform: none; pointer-events: auto; }
 .frame.gone { transform: translateY(-20px) scale(.99); }
 .shot { position: relative; max-width: 100%; max-height: calc(100% - 34px); display: block; }
 .shot > img { display: block; max-width: 100%; max-height: min(64vh, 600px); width: auto; height: auto; border-radius: 10px; box-shadow: 0 0 0 1px var(--line), 0 18px 44px var(--frame); }
 figcaption { font-size: 12px; color: var(--muted); text-align: center; }
 
-/* Before and after: the new picture wipes over the old one as you scroll; a hairline marks the edge. */
-.wipe .shot { display: grid; }
-.wipe .shot > img { grid-area: 1 / 1; }
+/* Before and after (every version chapter uses it): the old picture stands on the left, the new one slides in from
+   the right as you scroll (--x is the line's place, 1 at the right edge, 0 at the left), and the handle can be dragged
+   or moved with the arrow keys to compare by hand. Both pictures are the same screen. */
+.wipe .shot { display: grid; touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none; }
+.wipe .shot > img { grid-area: 1 / 1; pointer-events: none; }
 .wipe .shot > img.before { width: 100%; height: 100%; object-fit: contain; }
-.wipe .shot > img.after { clip-path: inset(0 calc((1 - var(--t, 0)) * 100%) 0 0 round 10px); }
-.wipe .edge { grid-area: 1 / 1; justify-self: start; width: 2px; height: 100%; margin-left: calc(var(--t, 0) * 100% - 1px); background: var(--text); opacity: calc(min(var(--t, 0) * 20, 1) * min((1 - var(--t, 0)) * 20, 1) * .7); border-radius: 1px; }
+.wipe .shot > img.after { clip-path: inset(0 0 0 calc(var(--x, 1) * 100%) round 10px); }
+.wipe .edge { grid-area: 1 / 1; justify-self: start; width: 2px; height: 100%; margin-left: calc(var(--x, 1) * 100% - 1px); background: var(--text); opacity: .75; border-radius: 1px; pointer-events: none; }
+.wipe .knob { position: absolute; top: 50%; left: calc(var(--x, 1) * 100%); width: 34px; height: 34px; margin: -17px 0 0 -17px; display: grid; place-items: center;
+  border: 0; border-radius: 50%; padding: 0; background: var(--tag); color: var(--tag-text); box-shadow: 0 0 0 1px var(--line), 0 6px 16px var(--frame); cursor: ew-resize; }
+.wipe .knob svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.wipe .knob:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 75%, transparent); outline-offset: 3px; }
 .tag { position: absolute; top: 10px; padding: 3px 9px; border-radius: 6px; font-size: 11px; font-weight: 600; background: var(--tag); color: var(--tag-text); box-shadow: 0 0 0 1px var(--line); }
 .tag.l { left: 10px; } .tag.r { right: 10px; }
+
+
+/* The composer while the AI answers, live instead of a recording: the answer types itself, and the field's edge runs
+   fast and glows as in the app (windows/app/ui/style.css, .ask-field.answering); when the answer is done it calms. */
+@property --cd-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.composer-demo { position: relative; z-index: 0; isolation: isolate; width: min(440px, 100%); padding: 18px; border-radius: 14px; background: color-mix(in srgb, var(--text) 5%, var(--ground)); box-shadow: 0 0 0 1px var(--line), 0 18px 44px var(--frame);
+  display: flex; flex-direction: column; gap: 14px; font-family: var(--sans); text-align: left; }
+.cd-user { align-self: flex-end; max-width: 82%; padding: 9px 12px; border-radius: 14px 14px 4px 14px; background: color-mix(in srgb, var(--text) 9%, transparent); font-size: 13px; line-height: 1.45; }
+.cd-answer { min-height: 6.2em; font-size: 13px; line-height: 1.55; color: var(--text); }
+.cd-answer .cd-caret { display: inline-block; width: 7px; height: 7px; margin-left: 4px; border-radius: 50%; background: var(--accent); vertical-align: middle; animation: cd-blink 900ms ease-in-out infinite; }
+.cd-field { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 9px 9px 9px 12px; border-radius: 14px;
+  background: var(--ground); border: 1px solid var(--line); }
+.cd-field::before, .cd-field::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
+  background: conic-gradient(from var(--cd-angle), var(--accent), var(--cd-blue) 22%, color-mix(in srgb, var(--accent) 55%, var(--cd-blue)) 38%,
+    color-mix(in srgb, var(--accent) 45%, var(--ground)) 55%, var(--accent) 72%, var(--cd-blue) 88%, var(--accent));
+  opacity: .55; animation: cd-edge 7s linear infinite; transition: opacity 400ms ease; }
+.cd-field::before { padding: 1.5px; z-index: 1; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.cd-field::after { z-index: -1; inset: 3px; filter: blur(16px); opacity: .15; }
+.cd-field.answering { border-color: transparent; }
+.cd-field.answering::before { opacity: 1; animation-duration: 2.4s; }
+.cd-field.answering::after { opacity: .7; animation-duration: 2.4s; }
+.cd-chip { align-self: flex-start; max-width: 100%; padding: 3px 9px; border-radius: 7px; font-size: 11px; color: var(--muted); background: color-mix(in srgb, var(--text) 7%, transparent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cd-placeholder { font-size: 13px; color: var(--muted); }
+.cd-row { display: flex; justify-content: space-between; align-items: center; }
+.cd-row svg { width: 15px; height: 15px; fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linecap: round; }
+.cd-send { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); }
+.cd-send i { width: 8px; height: 8px; border-radius: 2px; background: var(--ground); }
+.cd-field:not(.answering) .cd-send i { width: 0; height: 0; border-radius: 0; border: 4.5px solid transparent; border-bottom: 7px solid var(--ground); border-top: 0; margin-top: -2px; }
+@keyframes cd-edge { to { --cd-angle: 360deg; } }
+@keyframes cd-blink { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .cd-field::before, .cd-field::after, .cd-answer .cd-caret { animation: none; } }
 
 .end { padding-block: 72px 56px; border-top: 1px solid var(--line); }
 .end .inner { display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: baseline; }
@@ -108,11 +145,15 @@ a:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, trans
 @media (max-width: 820px) {
   .pin .inner { grid-template-columns: minmax(0, 1fr); gap: 18px; align-content: center; }
   .copy p, .steps { display: none; }
-  .stage { height: 58vh; }
-  .shot > img { max-height: 52vh; }
+  /* the stage is as tall as a landscape picture at full width, so title and picture sit together */
+  .stage { height: min(56svh, calc((100vw - 32px) * .66 + 48px)); }
+  .shot > img { max-height: calc(min(56svh, calc((100vw - 32px) * .66 + 48px)) - 34px); }
+  .composer-demo { padding: 14px; gap: 10px; }
+  .cd-answer { min-height: 4.8em; font-size: 12px; }
   .figures { grid-template-columns: minmax(0, 1fr); gap: 22px; }
-  .hero .inner.head { grid-template-columns: 56px minmax(0, 1fr); gap: 16px; }
-  .hero svg.icon { width: 56px; height: 56px; border-radius: 13px; }
+  /* the icon stands above the words, at the start of the column */
+  .hero .inner.head { grid-template-columns: minmax(0, 1fr); gap: 18px; justify-items: start; }
+  .hero svg.icon { width: 60px; height: 60px; border-radius: 14px; }
 }
 
 /* Without motion (or without script): no pinning, every picture in a column. */
@@ -122,14 +163,14 @@ a:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, trans
   .stage { height: auto; display: grid; gap: 28px; }
   .frame { position: static; opacity: 1; transform: none; transition: none; }
   .wipe .shot > img.after { clip-path: none; }
-  .wipe .shot > img.before, .wipe .edge, .tag.l { display: none; }
+  .wipe .shot > img.before, .wipe .edge, .wipe .knob, .tag.l { display: none; }
 }
 html:not(.js) .chapter { height: auto; }
 html:not(.js) .pin { position: static; height: auto; padding-block: 48px; }
 html:not(.js) .stage { height: auto; display: grid; gap: 28px; }
 html:not(.js) .frame { position: static; opacity: 1; transform: none; }
 html:not(.js) .wipe .shot > img.after { clip-path: none; }
-html:not(.js) .wipe .shot > img.before, html:not(.js) .wipe .edge, html:not(.js) .tag.l { display: none; }
+html:not(.js) .wipe .shot > img.before, html:not(.js) .wipe .edge, html:not(.js) .wipe .knob, html:not(.js) .tag.l { display: none; }
 </style>
 <script>document.documentElement.classList.add("js");</script>
 <style>body{margin:0}img{max-width:100%}</style>
@@ -158,8 +199,9 @@ html:not(.js) .wipe .shot > img.before, html:not(.js) .wipe .edge, html:not(.js)
 <section class="hero gutter"><div class="inner head">
   <svg class="icon" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="p" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#1D1D22"/><stop offset=".45" stop-color="#0F0F12"/><stop offset=".7" stop-color="#18181C"/><stop offset="1" stop-color="#09090B"/></linearGradient><linearGradient id="f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F4F7"/><stop offset="1" stop-color="#A9A9B2"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#p)"/><g transform="translate(50 52) scale(.62) translate(-50 -50)"><polygon points="46.2,28 50,60 53.8,28" fill="#7577E8"/><g transform="translate(0 4)" fill="url(#f)"><polygon points="38.3,76.2 6.6,54.8 13.7,46.4 40.2,73.9"/><polygon points="41.7,72.6 15.2,34.8 24.8,29.3 44.3,71.1"/><polygon points="46.1,70.5 33.1,20 44,18 49,70"/><polygon points="51,70 56,18 66.9,20 53.9,70.5"/><polygon points="55.7,71.1 75.2,29.3 84.8,34.8 58.3,72.6"/><polygon points="59.8,73.9 86.3,46.4 93.4,54.8 61.7,76.2"/></g></g></svg>
   <div>
-    <p class="context">viebBook für Windows · Designstand 30.11.2026 · Maintainer: DonT</p>
+    <p class="context">viebBook für Windows · Designstand 30.11.2026</p>
     <h1>Design Journey für Windows.</h1>
+    <a class="maintainer" href="https://github.com/AbbadonTRD" rel="noopener"><img class="avatar" src="../../img/maintainers/dont.jpg" alt="" width="32" height="32"><span><b>DonT</b><small>Maintainer · @AbbadonTRD</small></span></a>
   </div>
 </div>
 <div class="inner">
@@ -187,9 +229,14 @@ html:not(.js) .wipe .shot > img.before, html:not(.js) .wipe .edge, html:not(.js)
       <div class="meter"><span></span></div>
     </div>
     <div class="stage">
-      <figure class="frame wipe"><div class="shot"><img class="before" src="img/01-job-card-before.jpg" alt="Jobkarte vorher"><img class="after" src="img/01-job-card-after-dark.jpg" alt="Jobkarte nachher"><i class="edge"></i><span class="tag l">Vorher</span><span class="tag r">Nachher</span></div><figcaption>Die Jobkarte</figcaption></figure>
-      <figure class="frame wipe"><div class="shot"><img class="before" src="img/03-chat-before.jpg" alt="Chat vorher"><img class="after" src="img/03-chat-after-dark.jpg" alt="Chat nachher"><i class="edge"></i><span class="tag l">Vorher</span><span class="tag r">Nachher</span></div><figcaption>Der Chat</figcaption></figure>
-      <figure class="frame"><div class="shot"><img src="img/04-composer-edge-answering-dark.gif" alt="Chat-Eingabe mit animiertem Rand"></div><figcaption>Die Eingabe, während die KI antwortet</figcaption></figure>
+      <figure class="frame wipe"><div class="shot"><img class="before" src="img/01-job-card-before.jpg" alt="Jobkarte vorher"><img class="after" src="img/01-job-card-after-dark.jpg" alt="Jobkarte nachher"><i class="edge"></i><button class="knob" type="button" role="slider" aria-label="Jobkarte: Vorher und Nachher vergleichen" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4L2.5 8L6 12M10 4l3.5 4L10 12"/></svg></button><span class="tag l">Vorher</span><span class="tag r">Nachher</span></div><figcaption>Die Jobkarte</figcaption></figure>
+      <figure class="frame wipe"><div class="shot"><img class="before" src="img/03-chat-before.jpg" alt="Chat vorher"><img class="after" src="img/03-chat-after-dark.jpg" alt="Chat nachher"><i class="edge"></i><button class="knob" type="button" role="slider" aria-label="Chat: Vorher und Nachher vergleichen" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4L2.5 8L6 12M10 4l3.5 4L10 12"/></svg></button><span class="tag l">Vorher</span><span class="tag r">Nachher</span></div><figcaption>Der Chat</figcaption></figure>
+      <figure class="frame"><div class="shot composer-demo" data-composer role="img" aria-label="Die Chat-Eingabe, während die KI antwortet: ihr Rand läuft schnell und leuchtet">
+        <div class="cd-user">Was ist der Unterschied zwischen Haftpflicht und Hausrat?</div>
+        <div class="cd-answer" data-answer>Die Haftpflicht zahlt, wenn du anderen einen Schaden zufügst, zum Beispiel wenn dein Velo ein Auto zerkratzt. Die Hausratversicherung zahlt, wenn deine eigenen Sachen beschädigt oder gestohlen werden. Im Buch steht das auf Seite 84.</div>
+        <div class="cd-field answering"><span class="cd-chip">Kapitel 4.2 · Privathaftpflicht deckt Schäden an Dritten</span><span class="cd-placeholder">Frage zu den Stellen …</span>
+          <span class="cd-row"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="1.5" width="5" height="8.5" rx="2.5"/><path d="M3 7.5a5 5 0 0 0 10 0M8 12.5V15"/></svg><span class="cd-send"><i></i></span></span></div>
+      </div><figcaption>Die Eingabe, während die KI antwortet</figcaption></figure>
       <figure class="frame"><div class="shot"><img src="img/10-choice-pills-track.jpg" alt="Auswahl-Pillen"></div><figcaption>Eine Pille, die gleitet</figcaption></figure>
     </div>
   </div></div>
@@ -216,6 +263,8 @@ html:not(.js) .wipe .shot > img.before, html:not(.js) .wipe .edge, html:not(.js)
   </div></div>
 </section>
 
+<!-- Every version chapter (2.8.1 onward, and every one after it) shows its change as a before/after wipe of the same
+     screen: the before rendered from the app as it was just before the change, the after from the version itself. -->
 <section class="chapter" data-chapter>
   <div class="pin gutter"><div class="inner">
     <div class="copy">
@@ -224,15 +273,13 @@ html:not(.js) .wipe .shot > img.before, html:not(.js) .wipe .edge, html:not(.js)
       <p>Drei Kennzahlen wie im Installer, die Bücher als gleich grosse Balken oder Säulen.</p>
       <ol class="steps">
         <li><span><b>Vorher und nachher</b>Von Kacheln zu Kennzahlen</span></li>
-        <li><span><b>Die Übersicht</b>Liegend oder stehend, direkt umschaltbar</span></li>
-        <li><span><b>viebCollectiev</b>Der Ruf, in Metall</span></li>
+        <li><span><b>Liegend oder stehend</b>Direkt neben dem Titel umschaltbar</span></li>
       </ol>
       <div class="meter"><span></span></div>
     </div>
     <div class="stage">
-      <figure class="frame"><div class="shot"><img src="img/18-lernstatistik-before-after.jpg" alt="Lernstatistik vorher und nachher"></div><figcaption>Vorher und nachher</figcaption></figure>
-      <figure class="frame"><div class="shot"><img src="img/22-lernstatistik-overview.jpg" alt="Lernstatistik Übersicht"></div><figcaption>Die Übersicht</figcaption></figure>
-      <figure class="frame"><div class="shot"><img src="img/21-collective-call.jpg" alt="Der Ruf des viebCollectiev"></div><figcaption>«The Collective is calling you.»</figcaption></figure>
+      <figure class="frame wipe"><div class="shot"><img class="before" src="img/281-stats-before.jpg" alt="Die Lernstatistik, vorher"><img class="after" src="img/281-stats-after.jpg" alt="Die Lernstatistik, nachher"><i class="edge"></i><button class="knob" type="button" role="slider" aria-label="Die Lernstatistik: Vorher und Nachher vergleichen" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4L2.5 8L6 12M10 4l3.5 4L10 12"/></svg></button><span class="tag l">Vorher</span><span class="tag r">Nachher</span></div><figcaption>Die Lernstatistik, 2.8.0 und 2.8.1</figcaption></figure>
+      <figure class="frame wipe"><div class="shot"><img class="before" src="img/281-stats-after.jpg" alt="Die Bücher der Lernstatistik, liegend"><img class="after" src="img/281-stats-columns.jpg" alt="Die Bücher der Lernstatistik, stehend"><i class="edge"></i><button class="knob" type="button" role="slider" aria-label="Die Bücher der Lernstatistik: Liegend und Stehend vergleichen" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4L2.5 8L6 12M10 4l3.5 4L10 12"/></svg></button><span class="tag l">Liegend</span><span class="tag r">Stehend</span></div><figcaption>Die Bücher liegend oder stehend</figcaption></figure>
     </div>
   </div></div>
 </section>
@@ -244,14 +291,12 @@ html:not(.js) .wipe .shot > img.before, html:not(.js) .wipe .edge, html:not(.js)
       <h2>Das Fenster gehört dir.</h2>
       <p>Seitenleiste und Kapitelspalte ziehst du breiter oder schmaler; die Seitenleiste blendet sich auf Wunsch aus.</p>
       <ol class="steps">
-        <li><span><b>Fensterknöpfe</b>Ohne Grund, mit dem Seitenleisten-Knopf</span></li>
-        <li><span><b>Einstellungen</b>Im gleichen Raster</span></li>
+        <li><span><b>Die Seitenleiste</b>Breiter, schmaler oder ausgeblendet</span></li>
       </ol>
       <div class="meter"><span></span></div>
     </div>
     <div class="stage">
-      <figure class="frame"><div class="shot"><img src="img/09-window-controls.jpg" alt="Fensterknöpfe"></div><figcaption>Fensterknöpfe</figcaption></figure>
-      <figure class="frame"><div class="shot"><img src="img/06-settings-devices.jpg" alt="Einstellungen Geräte"></div><figcaption>Einstellungen › Geräte</figcaption></figure>
+      <figure class="frame wipe"><div class="shot"><img class="before" src="img/282-window-before.jpg" alt="Das Buchfenster, vorher"><img class="after" src="img/282-window-after.jpg" alt="Das Buchfenster, nachher"><i class="edge"></i><button class="knob" type="button" role="slider" aria-label="Das Buchfenster: Vorher und Nachher vergleichen" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4L2.5 8L6 12M10 4l3.5 4L10 12"/></svg></button><span class="tag l">Vorher</span><span class="tag r">Nachher</span></div><figcaption>Die Seitenleiste ausgeblendet, 2.8.1 und 2.8.2</figcaption></figure>
     </div>
   </div></div>
 </section>
@@ -263,18 +308,14 @@ html:not(.js) .wipe .shot > img.before, html:not(.js) .wipe .edge, html:not(.js)
       <h2>Deine Farbe, sofort sichtbar.</h2>
       <p>Acht Akzentfarben, und alles folgt. Die Vorschau zeigt die echte App im Kleinen, bevor du klickst.</p>
       <ol class="steps">
+        <li><span><b>Darstellung</b>Live-Vorschau und Akzentfarben</span></li>
         <li><span><b>Akzentfarben</b>Indigo bis Graphit</span></li>
-        <li><span><b>Live-Vorschau</b>Zeigen statt raten</span></li>
-        <li><span><b>Die Buchseite</b>Hell, Dunkel, Zoom, Seitenzahlen</span></li>
-        <li><span><b>«Join now»</b>In Satin-Metall</span></li>
       </ol>
       <div class="meter"><span></span></div>
     </div>
     <div class="stage">
-      <figure class="frame"><div class="shot"><img src="img/24-accent-presets-dark.jpg" alt="Akzentfarben"></div><figcaption>Die Akzentfarben auf der Lernstatistik</figcaption></figure>
-      <figure class="frame"><div class="shot"><img src="img/26-live-preview-accent-dark.jpg" alt="Live-Vorschau"></div><figcaption>Koralle zeigen, Petrol gewählt</figcaption></figure>
-      <figure class="frame"><div class="shot"><img src="img/27-live-preview-page-light.jpg" alt="Vorschau der Buchseite"></div><figcaption>Die Buchseite in der Vorschau</figcaption></figure>
-      <figure class="frame"><div class="shot"><img src="img/29-collective-card.jpg" alt="viebCollectiev-Karte"></div><figcaption>«Join now» in der Akzentfarbe</figcaption></figure>
+      <figure class="frame wipe"><div class="shot"><img class="before" src="img/283-appearance-before.jpg" alt="Einstellungen › Darstellung, vorher"><img class="after" src="img/283-appearance-after.jpg" alt="Einstellungen › Darstellung, nachher"><i class="edge"></i><button class="knob" type="button" role="slider" aria-label="Einstellungen › Darstellung: Vorher und Nachher vergleichen" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4L2.5 8L6 12M10 4l3.5 4L10 12"/></svg></button><span class="tag l">Vorher</span><span class="tag r">Nachher</span></div><figcaption>Einstellungen › Darstellung, 2.8.2 und 2.8.5</figcaption></figure>
+      <figure class="frame wipe"><div class="shot"><img class="before" src="img/281-stats-after.jpg" alt="Die Lernstatistik in der Akzentfarbe, indigo"><img class="after" src="img/283-accent-petrol.jpg" alt="Die Lernstatistik in der Akzentfarbe, petrol"><i class="edge"></i><button class="knob" type="button" role="slider" aria-label="Die Lernstatistik in der Akzentfarbe: Indigo und Petrol vergleichen" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4L2.5 8L6 12M10 4l3.5 4L10 12"/></svg></button><span class="tag l">Indigo</span><span class="tag r">Petrol</span></div><figcaption>Indigo oder Petrol: die Balken folgen</figcaption></figure>
     </div>
   </div></div>
 </section>
@@ -284,7 +325,7 @@ html:not(.js) .wipe .shot > img.before, html:not(.js) .wipe .edge, html:not(.js)
   <a class="btn primary large" href="../../#laden">viebBook laden<svg class="btn-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.4 6H10.2M6.9 2.7L10.2 6L6.9 9.3"/></svg></a>
 </div></section>
 <footer class="site-foot inner">
-  <span>viebBook · ein Projekt von viebCollectiev · Maintainer: DonT</span>
+  <span>viebBook · ein Projekt von viebCollectiev</span>
   <span class="links"><a href="../../">viebBook</a><a href="../macos/">Design Journey für macOS</a></span>
 </footer>
 
@@ -299,6 +340,35 @@ html:not(.js) .wipe .shot > img.before, html:not(.js) .wipe .edge, html:not(.js)
     return { el, frames, steps: [...el.querySelectorAll(".steps li")], meter: el.querySelector(".meter") };
   });
   const ease = (x) => x * x * (3 - 2 * x);
+  // t is how much of the new picture shows (0 to 1); the line stands at x = 1 - t.
+  const setT = (f, t) => {
+    f.style.setProperty("--x", (1 - t).toFixed(4));
+    f.querySelector(".knob")?.setAttribute("aria-valuenow", String(Math.round(t * 100)));
+  };
+  // Comparing by hand: drag across the picture (a vertical swipe still scrolls) or use the arrow keys on the handle.
+  document.querySelectorAll(".wipe .shot").forEach((shot) => {
+    const f = shot.closest(".frame");
+    const at = (x) => { const r = shot.getBoundingClientRect(); f.dataset.manual = "1"; setT(f, Math.min(1, Math.max(0, 1 - (x - r.left) / r.width))); };
+    shot.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      shot.setPointerCapture(e.pointerId);
+      at(e.clientX);
+      const move = (ev) => at(ev.clientX);
+      const up = () => { shot.removeEventListener("pointermove", move); shot.removeEventListener("pointerup", up); shot.removeEventListener("pointercancel", up); };
+      shot.addEventListener("pointermove", move);
+      shot.addEventListener("pointerup", up);
+      shot.addEventListener("pointercancel", up);
+    });
+    f.querySelector(".knob")?.addEventListener("keydown", (e) => {
+      // the arrows move the line: left shows more of the new picture, right more of the old one
+      const step = { ArrowLeft: 0.1, ArrowRight: -0.1, Home: 1, End: -1 }[e.key];
+      if (step === undefined) return;
+      e.preventDefault();
+      const x = parseFloat(getComputedStyle(f).getPropertyValue("--x"));
+      f.dataset.manual = "1";
+      setT(f, Math.min(1, Math.max(0, (Number.isNaN(x) ? 0 : 1 - x) + step)));
+    });
+  });
   let queued = false;
   const update = () => {
     queued = false;
@@ -313,9 +383,10 @@ html:not(.js) .wipe .shot > img.before, html:not(.js) .wipe .edge, html:not(.js)
       c.frames.forEach((f, i) => {
         f.classList.toggle("on", i === at);
         f.classList.toggle("gone", i < at);
-        if (f.classList.contains("wipe")) {
+        if (i !== at) delete f.dataset.manual;   // a frame compared by hand follows the scroll again once it has gone
+        if (f.classList.contains("wipe") && !f.dataset.manual) {
           const t = i < at ? 1 : i > at ? 0 : ease(Math.min(1, Math.max(0, (local - 0.12) / 0.66)));
-          f.style.setProperty("--t", t.toFixed(4));
+          setT(f, t);
         }
       });
       c.steps.forEach((s, i) => { s.className = i < at ? "done" : i === at ? "now" : ""; });
@@ -326,6 +397,33 @@ html:not(.js) .wipe .shot > img.before, html:not(.js) .wipe .edge, html:not(.js)
   addEventListener("scroll", queue, { passive: true });
   addEventListener("resize", queue);
   update();
+})();
+
+// The composer demo: the answer types itself word by word while the edge runs fast and glows; once it is done the
+// edge calms for a moment, then the answer starts again. It only runs while it is on screen.
+(() => {
+  const demo = document.querySelector("[data-composer]");
+  if (!demo || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const answer = demo.querySelector("[data-answer]");
+  const field = demo.querySelector(".cd-field");
+  const words = answer.textContent.trim().split(/\s+/);
+  let n = 0, timer = 0, visible = false;
+  const caret = document.createElement("span");
+  caret.className = "cd-caret";
+  const tick = () => {
+    if (!visible) return;
+    if (n === 0) field.classList.add("answering");
+    n++;
+    answer.textContent = words.slice(0, n).join(" ");
+    if (n < words.length) { answer.append(caret); timer = setTimeout(tick, 70 + Math.random() * 90); return; }
+    field.classList.remove("answering");
+    timer = setTimeout(() => { n = 0; answer.textContent = ""; answer.append(caret); timer = setTimeout(tick, 500); }, 2400);
+  };
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    clearTimeout(timer);
+    if (visible) { n = 0; answer.textContent = ""; answer.append(caret); timer = setTimeout(tick, 400); }
+  }).observe(demo);
 })();
 </script>
 
