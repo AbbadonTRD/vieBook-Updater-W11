@@ -48,8 +48,9 @@ a { color: inherit; }
 
 /* Hero */
 .hero { padding-block: 64px 40px; }
-.hero .inner.head { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 24px; align-items: center; }
-.hero svg.icon { width: 80px; height: 80px; border-radius: 18px; box-shadow: 0 10px 28px var(--frame); }
+/* The app icon stands in the title's line, as tall as the capitals and a little more, so it reads with the words. */
+.hero h1 { display: flex; align-items: center; gap: .3em; }
+.hero h1 svg.icon { flex: none; width: 1em; height: 1em; border-radius: .22em; box-shadow: 0 6px 18px var(--frame); }
 .context { margin: 0 0 6px; font-size: 13px; color: var(--muted); }
 h1 { margin: 0; font: 700 clamp(32px, 5.4vw, 56px)/1.05 var(--display); letter-spacing: -.025em; text-wrap: balance; }
 .lead { max-width: 62ch; margin: 22px 0 0; color: var(--muted); font-size: 16px; text-wrap: pretty; }
@@ -174,8 +175,8 @@ a:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, trans
   .cd-placeholder { display: none; }
   .figures { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   /* the icon stands above the words, at the start of the column */
-  .hero .inner.head { grid-template-columns: minmax(0, 1fr); gap: 18px; justify-items: start; }
-  .hero svg.icon { width: 60px; height: 60px; border-radius: 14px; }
+  .hero h1 { display: block; }
+  .hero h1 svg.icon { display: block; width: 52px; height: 52px; margin-bottom: 16px; border-radius: 12px; }
 }
 
 /* Without motion (or without script): no pinning, every picture in a column. */
@@ -220,11 +221,10 @@ html:not(.js) .tag.after { right: 10px; }
   </div>
 </header>
 
-<section class="hero gutter"><div class="inner head">
-  <svg class="icon" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="p" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#1D1D22"/><stop offset=".45" stop-color="#0F0F12"/><stop offset=".7" stop-color="#18181C"/><stop offset="1" stop-color="#09090B"/></linearGradient><linearGradient id="f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F4F7"/><stop offset="1" stop-color="#A9A9B2"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#p)"/><g transform="translate(50 52) scale(.62) translate(-50 -50)"><polygon points="46.2,28 50,60 53.8,28" fill="#7577E8"/><g transform="translate(0 4)" fill="url(#f)"><polygon points="38.3,76.2 6.6,54.8 13.7,46.4 40.2,73.9"/><polygon points="41.7,72.6 15.2,34.8 24.8,29.3 44.3,71.1"/><polygon points="46.1,70.5 33.1,20 44,18 49,70"/><polygon points="51,70 56,18 66.9,20 53.9,70.5"/><polygon points="55.7,71.1 75.2,29.3 84.8,34.8 58.3,72.6"/><polygon points="59.8,73.9 86.3,46.4 93.4,54.8 61.7,76.2"/></g></g></svg>
+<section class="hero gutter"><div class="inner">
   <div>
     <p class="context">viebBook für Windows · Designstand 30.11.2026</p>
-    <h1>Design Journey für Windows.</h1>
+    <h1><svg class="icon" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="p" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#1D1D22"/><stop offset=".45" stop-color="#0F0F12"/><stop offset=".7" stop-color="#18181C"/><stop offset="1" stop-color="#09090B"/></linearGradient><linearGradient id="f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F4F7"/><stop offset="1" stop-color="#A9A9B2"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#p)"/><g transform="translate(50 52) scale(.62) translate(-50 -50)"><polygon points="46.2,28 50,60 53.8,28" fill="#7577E8"/><g transform="translate(0 4)" fill="url(#f)"><polygon points="38.3,76.2 6.6,54.8 13.7,46.4 40.2,73.9"/><polygon points="41.7,72.6 15.2,34.8 24.8,29.3 44.3,71.1"/><polygon points="46.1,70.5 33.1,20 44,18 49,70"/><polygon points="51,70 56,18 66.9,20 53.9,70.5"/><polygon points="55.7,71.1 75.2,29.3 84.8,34.8 58.3,72.6"/><polygon points="59.8,73.9 86.3,46.4 93.4,54.8 61.7,76.2"/></g></g></svg><span>Design Journey für Windows.</span></h1>
     <a class="maintainer" href="https://github.com/AbbadonTRD" rel="noopener"><img class="avatar" src="../../img/maintainers/dont.jpg" alt="" width="32" height="32"><span><b>Don</b><small>Maintainer · @AbbadonTRD</small></span></a>
   </div>
 </div>
