@@ -72,6 +72,8 @@
   if (!section || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const text = section.querySelector(".words-text");
   const words = [...section.querySelectorAll(".w")];
+  // The lines' height, for the phone rhythm (style.css): it changes with the width, not with the browser's bars.
+  new ResizeObserver(() => section.style.setProperty("--wt-h", `${Math.round(text.offsetHeight)}px`)).observe(text);
   // Pinned wherever the screen is tall enough for the three lines, phones included (style.css).
   const pinned = { get matches() { return innerHeight >= 480; } };
   const clamp = (v) => Math.min(1, Math.max(0, v));

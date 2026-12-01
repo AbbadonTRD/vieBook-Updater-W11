@@ -135,18 +135,20 @@ html:not(.js) .pin { position: static; height: auto; padding-block: 40px; }
 <header class="site-bar">
   <div class="inner">
     <a class="brand" href="../../"><img src="../../img/viebbook-icon.svg" alt="" width="28" height="28">viebBook</a>
-    <nav aria-label="Seite">
+    <nav id="site-menu" aria-label="Seite">
       <a href="../../#funktionen">Funktionen</a>
       <a href="../../#daten">Daten</a>
       <a class="btn small" href="../">Design</a>
       <a class="btn primary small" href="../../#laden">Laden</a>
       <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dunkles Design" title="Hell oder dunkel" data-theme-toggle>
-        <span class="tt-track"><span class="tt-knob">
+        <span class="tt-label">Dunkles Design</span><span class="tt-track"><span class="tt-knob">
           <svg class="tt-sun" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="2.3"/><path d="M6 .9v1.2M6 9.9v1.2M.9 6h1.2M9.9 6h1.2M2.4 2.4l.85.85M8.75 8.75l.85.85M2.4 9.6l.85-.85M8.75 3.25l.85-.85"/></svg>
           <svg class="tt-moon" viewBox="0 0 12 12" aria-hidden="true"><path d="M10.2 7.4A4.4 4.4 0 0 1 4.6 1.8a4.4 4.4 0 1 0 5.6 5.6Z"/></svg>
         </span></span>
       </button>
     </nav>
+    <a class="bar-cta" href="../../#laden">Laden</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menü"><span></span><span></span></button>
   </div>
 </header>
 

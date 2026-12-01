@@ -46,7 +46,7 @@
 .site-bar nav { gap: 18px; }
 .site-bar .btn:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 75%, transparent); outline-offset: 3px; }
 .btn.small { min-height: 34px; }
-@media (max-width: 720px) { .site-bar nav a:not(.btn) { display: none; } .site-bar nav { gap: 8px; } }
+
 
 /* Buttons as in viebBook's metal look (viebbook-metal skill, the app's .text-action): words, no ground. The main word
    in 600 and the text colour, the others in 400 and the muted colour, turning to the text colour when pointed at. A
@@ -104,3 +104,50 @@ h1 + .maintainer { margin-top: 12px; }
 
 /* No sideways scrolling on any page: wide pictures, the wipe handle and the hero rows stay inside the window. */
 html, body { overflow-x: clip; }
+
+/* The bar on a phone (up to 720 px): the mark, «Laden» as a small filled pill and a menu button. The menu opens under
+   the bar over the whole page: the sections as large rows that come in one after another, and the light and dark
+   switch with its name (theme.js opens and closes it). On wider windows the pill, the button and the label are not
+   shown and the links sit in the bar as before. */
+:is(.bar, .site-bar) .bar-cta, :is(.bar, .site-bar) .menu-toggle, :is(.bar, .site-bar) .tt-label { display: none; }
+@media (max-width: 720px) {
+  /* flat and opaque: a backdrop filter would also make the bar the frame of the fixed menu */
+  :is(.bar, .site-bar) { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--canvas); }
+  :is(.bar, .site-bar) .inner { gap: 10px; }
+  :is(.bar, .site-bar) .brand { margin-right: auto; }
+  :is(.bar, .site-bar) .bar-cta { display: inline-flex; align-items: center; height: 34px; padding: 0 16px; border-radius: 17px;
+    background: var(--text); color: var(--canvas); font-size: 14px; font-weight: 600; letter-spacing: -.005em;
+    transition: transform 160ms ease, opacity 160ms ease; -webkit-tap-highlight-color: transparent; }
+  :is(.bar, .site-bar) .bar-cta:active { transform: scale(.96); }
+  :is(.bar, .site-bar) .menu-toggle { display: grid; place-content: center; gap: 6px; width: 44px; height: 44px; margin-right: -10px; padding: 0;
+    border: 0; background: none; color: var(--text); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  :is(.bar, .site-bar) .menu-toggle span { display: block; width: 20px; height: 1.75px; border-radius: 1px; background: currentColor;
+    transition: transform 320ms cubic-bezier(.2, .7, .2, 1); }
+  :is(.bar, .site-bar).menu-open .menu-toggle span:first-child { transform: translateY(3.9px) rotate(45deg); }
+  :is(.bar, .site-bar).menu-open .menu-toggle span:last-child { transform: translateY(-3.9px) rotate(-45deg); }
+
+  /* the menu: under the bar, to the bottom of the screen */
+  :is(.bar, .site-bar) nav { position: fixed; z-index: -1; left: 0; right: 0; top: calc(56px + env(safe-area-inset-top, 0px)); bottom: 0;
+    display: flex; flex-direction: column; align-items: stretch; gap: 0; overflow-y: auto; overscroll-behavior: contain;
+    padding: 12px max(20px, env(safe-area-inset-right, 0px)) calc(28px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
+    background: var(--canvas); color: var(--text); font-size: 15px;
+    visibility: hidden; opacity: 0; transform: translateY(-6px); transition: opacity 220ms ease, transform 320ms cubic-bezier(.2, .7, .2, 1), visibility 0s linear 320ms; }
+  :is(.bar, .site-bar).menu-open nav { visibility: visible; opacity: 1; transform: none; transition: opacity 220ms ease, transform 320ms cubic-bezier(.2, .7, .2, 1), visibility 0s; }
+  :is(.bar, .site-bar) nav > a, :is(.bar, .site-bar) nav > a.btn { display: flex; align-items: center; justify-content: space-between; min-height: 64px; margin: 0; padding: 0;
+    border-bottom: 1px solid var(--line); border-radius: 0; color: var(--text); font-size: 28px; font-weight: 650; letter-spacing: -.02em; }
+  :is(.bar, .site-bar) nav > a::after { content: ""; width: 9px; height: 9px; margin-right: 4px; border: solid var(--muted); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+  :is(.bar, .site-bar) nav .theme-toggle { justify-content: space-between; min-height: 64px; margin: 8px 0 0; padding: 0; font: inherit; font-size: 15px; color: var(--muted); }
+  :is(.bar, .site-bar) nav .tt-label { display: inline; }
+  /* the rows come in one after another */
+  :is(.bar, .site-bar) nav > * { opacity: 0; transform: translateY(8px); transition: opacity 200ms ease, transform 360ms cubic-bezier(.2, .7, .2, 1); }
+  :is(.bar, .site-bar).menu-open nav > * { opacity: 1; transform: none; }
+  :is(.bar, .site-bar).menu-open nav > :nth-child(1) { transition-delay: 40ms; }
+  :is(.bar, .site-bar).menu-open nav > :nth-child(2) { transition-delay: 80ms; }
+  :is(.bar, .site-bar).menu-open nav > :nth-child(3) { transition-delay: 120ms; }
+  :is(.bar, .site-bar).menu-open nav > :nth-child(4) { transition-delay: 160ms; }
+  :is(.bar, .site-bar).menu-open nav > :nth-child(5) { transition-delay: 200ms; }
+  html.menu-open, html.menu-open body { overflow: hidden; }
+}
+@media (max-width: 720px) and (prefers-reduced-motion: reduce) {
+  :is(.bar, .site-bar) nav, :is(.bar, .site-bar) nav > *, :is(.bar, .site-bar) .menu-toggle span { transition: none !important; }
+}

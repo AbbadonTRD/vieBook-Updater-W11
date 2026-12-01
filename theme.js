@@ -55,3 +55,21 @@
   system.addEventListener("change", paint);
   paint();
 })();
+
+// The menu on a phone (style.css, shared.css): the button opens and closes it; a link, Escape or a wider window closes it.
+(() => {
+  const bar = document.querySelector(".bar, .site-bar");
+  const button = bar?.querySelector(".menu-toggle");
+  const menu = bar?.querySelector("nav");
+  if (!button || !menu) return;
+  const set = (open) => {
+    bar.classList.toggle("menu-open", open);
+    document.documentElement.classList.toggle("menu-open", open);
+    button.setAttribute("aria-expanded", String(open));
+    button.setAttribute("aria-label", open ? "Menü schliessen" : "Menü");
+  };
+  button.addEventListener("click", () => set(!bar.classList.contains("menu-open")));
+  menu.addEventListener("click", (e) => { if (e.target.closest("a")) set(false); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && bar.classList.contains("menu-open")) { set(false); button.focus(); } });
+  matchMedia("(max-width: 720px)").addEventListener("change", () => set(false));
+})();
