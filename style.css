@@ -270,17 +270,20 @@ html.js .finale [data-rise] { opacity: var(--rise, 1); transform: translateY(cal
 .mq-pause[aria-pressed="true"] .mq-i-pause { display: none; }
 .mq-pause[aria-pressed="true"] .mq-i-play { display: block; }
 
-/* The way on to the design journeys: a quiet glass pill under the downloads with both apps' icons, two lines and an
+/* The way on to the design journeys: a quiet glass card under the downloads with both apps' icons, two lines and an
    arrow that nods downwards now and then. */
-.journey-hint { display: inline-flex; align-items: center; gap: 12px; margin-top: 30px; padding: 8px 18px 8px 8px; border-radius: 999px; text-align: left;
+.journey-hint { display: inline-flex; align-items: center; gap: 12px; margin-top: 30px; padding: 10px 18px 10px 10px; text-align: left;
+  border-radius: calc(28px * .22 + 10px);   /* concentric with the icons' 22 % corners, 10 px inside */
   background: color-mix(in srgb, var(--canvas) 66%, transparent); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 10%, transparent), 0 14px 34px -12px var(--shadow);
   transition: box-shadow 240ms ease, translate 240ms var(--ease); -webkit-tap-highlight-color: transparent; }
 .journey-hint:hover, .journey-hint:focus-visible { translate: 0 -2px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 18%, transparent), 0 18px 40px -12px var(--shadow); }
 .journey-hint:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, transparent); outline-offset: 3px; }
-.jh-icons { display: flex; flex: none; }
-.jh-icons img { width: 30px; height: 30px; border-radius: 8px; box-shadow: 0 0 0 2px var(--canvas), 0 4px 10px var(--shadow); }
-.jh-icons img + img { margin-left: -9px; }
+/* The two app icons side by side in their own shapes: no frame or ring of ours, a shadow that follows the icon, and
+   the Windows plate (94 % of its SVG, same 22 % corners) scaled so both plates are exactly 28 px. */
+.jh-icons { display: flex; flex: none; align-items: center; gap: 5px; }
+.jh-icons img { display: block; width: 28px; height: 28px; filter: drop-shadow(0 3px 6px var(--shadow)); }
+.jh-icons img + img { width: calc(28px * 100 / 94); height: calc(28px * 100 / 94); margin: calc(-28px * 3 / 94); margin-left: calc(5px - 28px * 3 / 94 - 5px); }
 .jh-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 .jh-text small { font-size: 12px; color: var(--muted); }
 .jh-text b { font-size: 14px; font-weight: 600; letter-spacing: -.005em; color: var(--text); }
