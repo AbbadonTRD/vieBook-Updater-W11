@@ -309,7 +309,9 @@ html.js .finale [data-rise] { opacity: var(--rise, 1); transform: translateY(cal
 /* the hero's two cards side by side, under each other on a phone; the downloads as one column */
 .link-row { display: flex; flex-wrap: wrap; gap: 10px; }
 .link-row .link-card { flex: 0 1 auto; }
-.finale .platforms.link-cards { width: min(440px, 100%); margin: 32px auto 0; gap: 10px; }
+/* the downloads a little wider than the journeys card under them, on every screen */
+.finale-body { width: 100%; box-sizing: border-box; }
+.finale .platforms.link-cards { width: min(310px, 100%); margin: 32px auto 0; gap: 10px; }
 @media (max-width: 560px) { .link-row { flex-direction: column; align-items: stretch; } }
 /* on the main page, the card under the downloads leads to the design journeys */
 .finale-body > .link-card { margin-top: 26px; }
