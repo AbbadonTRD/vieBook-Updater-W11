@@ -65,7 +65,7 @@ h1 { margin: 0; font: 700 clamp(32px, 5.4vw, 56px)/1.05 var(--display); letter-s
 .hint .arrow { transform: rotate(90deg); }
 
 /* Chapters: the section is as tall as its frames need; .pin stays in the window while it scrolls past. */
-.chapter { position: relative; height: calc(var(--n) * 85vh + 100vh); border-top: 1px solid var(--line); }
+.chapter { --unit: 85vh; position: relative; height: calc(var(--n) * var(--unit) + 100vh); border-top: 1px solid var(--line); }
 .pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; align-items: center; }
 .pin .inner { width: 100%; display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 56px; align-items: center; }
 .ver { font-size: 12px; font-weight: 600; color: var(--muted); }
@@ -113,6 +113,24 @@ figcaption { font-size: 12px; color: var(--muted); text-align: center; }
 .tag.after { right: calc((1 - var(--x, 0)) * 100% + 10px); }
 .tag.away { opacity: 0; }
 
+
+/* A recording says it is one: a «Video» badge in its corner and a bar along its foot that fills while it plays. It
+   starts from the beginning each time its frame comes up, and it holds for twice a picture's scroll. In the steps a
+   small «Video» mark goes with its name. */
+.vid-badge { position: absolute; z-index: 2; top: 10px; left: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 8px; border-radius: 999px;
+  background: rgba(16, 16, 20, .72); color: #fff; font-size: 11px; font-weight: 650; letter-spacing: .01em; pointer-events: none;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 0 0 1px rgba(255, 255, 255, .14); }
+.vid-badge svg { width: 9px; height: 9px; fill: currentColor; }
+.vid-badge i { width: 6px; height: 6px; border-radius: 50%; background: #FF5A52; box-shadow: 0 0 0 0 rgba(255, 90, 82, .6); }
+.frame.on .vid-badge i { animation: vid-live 1.6s ease-out infinite; }
+@keyframes vid-live { 0% { box-shadow: 0 0 0 0 rgba(255, 90, 82, .55); } 70%, 100% { box-shadow: 0 0 0 6px rgba(255, 90, 82, 0); } }
+.vid-bar { position: absolute; z-index: 2; left: 10px; right: 10px; bottom: 8px; height: 3px; border-radius: 2px; background: rgba(127, 127, 127, .32); overflow: hidden; pointer-events: none; }
+.vid-bar i { display: block; height: 100%; width: 100%; border-radius: inherit; background: var(--accent); transform-origin: 0 50%; transform: scaleX(var(--t, 0)); }
+.step-vid { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; padding: 1px 7px; border-radius: 999px; vertical-align: 1px;
+  font-size: 10px; font-weight: 650; letter-spacing: .02em; color: var(--muted); box-shadow: inset 0 0 0 1px var(--line); }
+.step-vid svg { width: 7px; height: 7px; fill: currentColor; }
+@media (max-width: 820px) { .chapter { --unit: 110vh; } }
+@media (prefers-reduced-motion: reduce) { .frame.on .vid-badge i { animation: none; } }
 
 /* A recording of the app (the sidebar sliding in at the window's edge), in the theme the page shows. */
 .shot.clip video { display: block; max-width: 100%; max-height: min(64vh, 600px); width: auto; height: auto; border-radius: 10px; box-shadow: 0 0 0 1px var(--line), 0 18px 44px var(--frame); }
@@ -338,15 +356,15 @@ html:not(.js) .tag.after { right: 10px; }
       <p>Acht Akzentfarben, und alles folgt. Die Vorschau zeigt die echte App im Kleinen, bevor du klickst.</p>
       <ol class="steps">
         <li><span><b>Darstellung</b>Vorher und nachher</span></li>
-        <li><span><b>Live-Vorschau</b>Die echte App im Kleinen, sie folgt dem Zeiger</span></li>
         <li><span><b>Akzentfarben</b>Indigo bis Graphit</span></li>
+        <li><span><b>Live-Vorschau</b>Die echte App im Kleinen, sie folgt dem Zeiger</span></li>
       </ol>
       <div class="meter"><span></span></div>
     </div>
     <div class="stage">
       <figure class="frame wipe"><div class="shot"><img class="before" src="img/283-appearance-before.jpg" alt="Einstellungen › Darstellung, vorher"><img class="after" src="img/283-appearance-after.jpg" alt="Einstellungen › Darstellung, nachher"><i class="edge"></i><button class="knob" type="button" role="slider" aria-label="Einstellungen › Darstellung: Vorher und Nachher vergleichen" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4L2.5 8L6 12M10 4l3.5 4L10 12"/></svg></button><span class="tag before">Vorher</span><span class="tag after">Nachher</span></div><figcaption>Einstellungen › Darstellung, 2.8.2 und 2.8.5</figcaption></figure>
-      <figure class="frame"><div class="shot clip"><video class="vid-dark" muted loop playsinline preload="none" poster="img/283-live-preview-dark.jpg" aria-label="Die Live-Vorschau in Einstellungen › Darstellung: der Zeiger fährt über die Akzentfarben, und die kleine App färbt sich sofort mit"><source src="img/283-live-preview-dark.webm" type="video/webm"><source src="img/283-live-preview-dark.mp4" type="video/mp4"></video><video class="vid-light" muted loop playsinline preload="none" poster="img/283-live-preview-light.jpg" aria-label="Die Live-Vorschau in Einstellungen › Darstellung: der Zeiger fährt über die Akzentfarben, und die kleine App färbt sich sofort mit"><source src="img/283-live-preview-light.webm" type="video/webm"><source src="img/283-live-preview-light.mp4" type="video/mp4"></video></div><figcaption>Die Live-Vorschau: zeigen, und die echte App folgt, bevor du klickst</figcaption></figure>
       <figure class="frame wipe"><div class="shot"><img class="before" src="img/281-stats-after.jpg" alt="Die Lernstatistik in der Akzentfarbe, indigo"><img class="after" src="img/283-accent-petrol.jpg" alt="Die Lernstatistik in der Akzentfarbe, petrol"><i class="edge"></i><button class="knob" type="button" role="slider" aria-label="Die Lernstatistik in der Akzentfarbe: Indigo und Petrol vergleichen" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4L2.5 8L6 12M10 4l3.5 4L10 12"/></svg></button><span class="tag before">Indigo</span><span class="tag after">Petrol</span></div><figcaption>Indigo oder Petrol: die Balken folgen</figcaption></figure>
+      <figure class="frame"><div class="shot clip"><video class="vid-dark" muted loop playsinline preload="none" poster="img/283-live-preview-dark.jpg" aria-label="Die Live-Vorschau in Einstellungen › Darstellung: der Zeiger fährt über die Akzentfarben, und die kleine App färbt sich sofort mit"><source src="img/283-live-preview-dark.webm" type="video/webm"><source src="img/283-live-preview-dark.mp4" type="video/mp4"></video><video class="vid-light" muted loop playsinline preload="none" poster="img/283-live-preview-light.jpg" aria-label="Die Live-Vorschau in Einstellungen › Darstellung: der Zeiger fährt über die Akzentfarben, und die kleine App färbt sich sofort mit"><source src="img/283-live-preview-light.webm" type="video/webm"><source src="img/283-live-preview-light.mp4" type="video/mp4"></video></div><figcaption>Die Live-Vorschau: zeigen, und die echte App folgt, bevor du klickst</figcaption></figure>
     </div>
   </div></div>
 </section>
@@ -361,14 +379,30 @@ html:not(.js) .tag.after { right: 10px; }
 </footer>
 
 <script>
-// Each chapter pins for (frames × 85vh) of scrolling: the position inside it picks the frame, and inside a
-// before/after frame it moves the wipe. Steps on the left follow the frame.
+// Each chapter pins for (frames × --unit) of scrolling, a recording counting twice: the position inside it picks the
+// frame, and inside a before/after frame it moves the wipe. Steps on the left follow the frame.
 (() => {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const chapters = [...document.querySelectorAll("[data-chapter]")].map((el) => {
     const frames = [...el.querySelectorAll(".frame")];
-    el.style.setProperty("--n", frames.length);
-    return { el, frames, steps: [...el.querySelectorAll(".steps li")], meter: el.querySelector(".meter") };
+    const steps = [...el.querySelectorAll(".steps li")];
+    const weights = frames.map((f) => (f.querySelector("video") ? 2 : 1));
+    el.style.setProperty("--n", weights.reduce((a, b) => a + b, 0));
+    frames.forEach((f, i) => {
+      if (!f.querySelector("video")) return;
+      const shot = f.querySelector(".shot");
+      shot.insertAdjacentHTML("beforeend", '<span class="vid-badge"><i></i><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1v8l7-4z"/></svg>Video</span><span class="vid-bar"><i></i></span>');
+      steps[i]?.querySelector("b")?.insertAdjacentHTML("beforeend", '<span class="step-vid"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1v8l7-4z"/></svg>Video</span>');
+    });
+    return { el, frames, steps, weights, total: weights.reduce((a, b) => a + b, 0), meter: el.querySelector(".meter"), shown: -1 };
+  });
+  // The bar under a playing recording follows its time.
+  document.querySelectorAll(".shot.clip video").forEach((v) => {
+    const bar = v.closest(".shot").querySelector(".vid-bar");
+    let raf = 0;
+    const tick = () => { if (v.duration) bar.style.setProperty("--t", (v.currentTime / v.duration).toFixed(4)); raf = v.paused ? 0 : requestAnimationFrame(tick); };
+    v.addEventListener("play", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); });
+    v.addEventListener("seeked", tick);
   });
   const ease = (x) => x * x * (3 - 2 * x);
   // t is how much of the new picture shows (0 to 1), and the line stands there. A label only shows while its side of
@@ -414,8 +448,14 @@ html:not(.js) .tag.after { right: 10px; }
       const span = Math.max(1, r.height - vh);
       const p = Math.min(1, Math.max(0, -r.top / span));
       const n = c.frames.length;
-      const at = Math.min(n - 1, Math.floor(p * n));
-      const local = p * n - at;
+      let pos = p * c.total, at = 0;
+      while (at < n - 1 && pos >= c.weights[at]) { pos -= c.weights[at]; at++; }
+      const local = Math.min(1, pos / c.weights[at]);
+      // a recording starts from its beginning whenever its frame comes up
+      if (at !== c.shown) {
+        c.frames[at].querySelectorAll("video").forEach((v) => { try { v.currentTime = 0; } catch {} });
+        c.shown = at;
+      }
       c.frames.forEach((f, i) => {
         f.classList.toggle("on", i === at);
         f.classList.toggle("gone", i < at);
