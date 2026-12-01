@@ -109,7 +109,7 @@ h2 { margin: 6px 0 0; font: 700 clamp(24px, 3vw, 32px)/1.15 var(--display); lett
 
 .end { padding-block: 64px 56px; }
 .end .group { margin-top: 20px; }
-.actions-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.end .link-cards { margin-top: 28px; }
 .old-foot { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; padding-block: 24px 44px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
 .foot a { color: var(--accent); font-weight: 600; }
 
@@ -286,7 +286,18 @@ html:not(.js) .pin { position: static; height: auto; padding-block: 40px; }
   <div class="group">
     <div class="row"><span class="sym"><span class="icon" style="-webkit-mask-image:url(../../icons/sync-outline.svg);mask-image:url(../../icons/sync-outline.svg)"></span></span><span><b>Release-Familie 2.8</b><small>Mac 2.8.0, Android 2.8.0, Windows ab 2.8.0 mit eigener Design Journey.</small></span></div>
   </div>
-  <div class="actions-row"><a class="btn primary large" href="../../#laden">viebBook laden<svg class="btn-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.4 6H10.2M6.9 2.7L10.2 6L6.9 9.3"/></svg></a><a class="btn large" href="../windows/">Design Journey für Windows<svg class="btn-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.4 6H10.2M6.9 2.7L10.2 6L6.9 9.3"/></svg></a></div>
+  <div class="link-cards">
+    <a class="link-card primary" href="../../#laden">
+      <span class="lc-icons" aria-hidden="true"><img src="img/app-icon.png" alt="" width="28" height="28"></span>
+      <span class="lc-text"><b>viebBook laden</b><small>Mac, Windows und Android, kostenlos</small></span>
+      <span class="lc-go" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6h8M6.8 2.8L10 6l-3.2 3.2"/></svg></span>
+    </a>
+    <a class="link-card" href="../windows/">
+      <span class="lc-icons" aria-hidden="true"><img class="plate94" src="../../img/windows-icon-96.png" alt="" width="30" height="30"></span>
+      <span class="lc-text"><b>Design Journey für Windows</b><small>Metall, Akzentfarben, Live-Vorschau</small></span>
+      <span class="lc-go" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6h8M6.8 2.8L10 6l-3.2 3.2"/></svg></span>
+    </a>
+  </div>
 </div></section>
 <footer class="site-foot inner">
   <span>viebBook · ein Projekt von viebCollectiev</span>

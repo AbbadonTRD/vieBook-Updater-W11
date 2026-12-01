@@ -270,31 +270,42 @@ html.js .finale [data-rise] { opacity: var(--rise, 1); transform: translateY(cal
 .mq-pause[aria-pressed="true"] .mq-i-pause { display: none; }
 .mq-pause[aria-pressed="true"] .mq-i-play { display: block; }
 
-/* The way on to the design journeys: a quiet glass card under the downloads. Both apps' icons, the name over one
-   line of what it is, and a round arrow button at the end that nods downwards now and then. Corners are concentric:
-   the icons' 22 %, then 10 px of padding to the card. */
-.journey-hint { display: inline-grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 14px;
-  margin-top: 30px; padding: 10px; max-width: 100%; box-sizing: border-box; text-align: left; border-radius: calc(28px * .22 + 10px);
+/* The site's one button for going somewhere (a link card): a quiet glass card with the app icons at the start, a name
+   over one line of what is there, and a round arrow at the end: down to a place further on the page, right to
+   another page. Corners are concentric: the icons' 22 %, then 10 px of padding to the card. Used on the main page
+   (to the design journeys) and at the end of each journey; style.css and shared.css carry the same block. */
+.link-card { display: inline-grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 14px;
+  padding: 10px; max-width: 100%; box-sizing: border-box; text-align: left; text-decoration: none; color: var(--text);
+  border-radius: calc(28px * .22 + 10px);
   background: color-mix(in srgb, var(--canvas) 66%, transparent); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 10%, transparent), 0 14px 34px -12px var(--shadow);
-  transition: box-shadow 240ms ease, translate 240ms var(--ease); -webkit-tap-highlight-color: transparent; }
-.journey-hint:hover, .journey-hint:focus-visible { translate: 0 -2px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 18%, transparent), 0 18px 40px -12px var(--shadow); }
-.journey-hint:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, transparent); outline-offset: 3px; }
-/* the two icons side by side in their own shapes; the Windows plate (94 % of its picture) scaled to the same 28 px */
-.jh-icons { display: flex; align-items: center; gap: 6px; }
-.jh-icons img { display: block; width: 28px; height: 28px; filter: drop-shadow(0 2px 5px var(--shadow)); }
-.jh-icons img + img { width: calc(28px * 100 / 94); height: calc(28px * 100 / 94); margin: calc(-28px * 3 / 94); }
-.jh-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.jh-text b { font-size: 15px; font-weight: 650; line-height: 1.2; letter-spacing: -.01em; color: var(--text); }
-.jh-text small { font-size: 12.5px; line-height: 1.3; color: var(--muted); }
-.jh-go { display: grid; place-items: center; width: 32px; height: 32px; margin-left: 4px; border-radius: 50%;
+  transition: box-shadow 240ms ease, translate 240ms cubic-bezier(.2, .7, .2, 1); -webkit-tap-highlight-color: transparent; }
+.link-card:hover, .link-card:focus-visible { translate: 0 -2px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 18%, transparent), 0 18px 40px -12px var(--shadow); }
+.link-card:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, transparent); outline-offset: 3px; }
+.link-card:active { translate: 0 0; }
+.lc-icons { display: flex; align-items: center; gap: 6px; }
+.lc-icons img { display: block; width: 28px; height: 28px; filter: drop-shadow(0 2px 5px var(--shadow)); }
+/* the Windows icon's plate is 94 % of its picture: scaled so both plates are exactly 28 px */
+.lc-icons img.plate94 { width: calc(28px * 100 / 94); height: calc(28px * 100 / 94); margin: calc(-28px * 3 / 94); }
+.lc-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.lc-text b { font-size: 15px; font-weight: 650; line-height: 1.2; letter-spacing: -.01em; color: var(--text); }
+.lc-text small { font-size: 12.5px; line-height: 1.3; color: var(--muted); }
+.lc-go { display: grid; place-items: center; width: 32px; height: 32px; margin-left: 4px; border-radius: 50%;
   background: color-mix(in srgb, var(--text) 8%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 8%, transparent); transition: background-color 200ms ease; }
-.journey-hint:hover .jh-go { background: color-mix(in srgb, var(--text) 14%, transparent); }
-.jh-go svg { width: 13px; height: 13px; fill: none; stroke: var(--text); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
-  animation: jh-nod 2.6s cubic-bezier(.45, 0, .55, 1) infinite; }
-@keyframes jh-nod { 0%, 55%, 100% { transform: translateY(0); } 70% { transform: translateY(2px); } 85% { transform: translateY(0); } }
+.link-card:hover .lc-go { background: color-mix(in srgb, var(--text) 14%, transparent); }
+.link-card.primary .lc-go { background: var(--text); box-shadow: none; }
+.link-card.primary .lc-go svg { stroke: var(--canvas); }
+.lc-go svg { width: 13px; height: 13px; fill: none; stroke: var(--text); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+  animation: lc-nod-right 2.6s cubic-bezier(.45, 0, .55, 1) infinite; }
+.link-card[data-dir="down"] .lc-go svg { animation-name: lc-nod-down; }
+@keyframes lc-nod-right { 0%, 55%, 100% { transform: translateX(0); } 70% { transform: translateX(2px); } 85% { transform: translateX(0); } }
+@keyframes lc-nod-down { 0%, 55%, 100% { transform: translateY(0); } 70% { transform: translateY(2px); } 85% { transform: translateY(0); } }
+.link-cards { display: flex; flex-direction: column; align-items: stretch; gap: 10px; width: min(420px, 100%); }
 /* very narrow phones: one icon, so the line beside it stays one line */
-@media (max-width: 359px) { .journey-hint { column-gap: 12px; } .jh-icons img + img { display: none; } }
+@media (max-width: 359px) { .link-card { column-gap: 12px; } .lc-icons img + img { display: none; } }
+@media (prefers-reduced-motion: reduce) { .lc-go svg { animation: none; } }
+/* on the main page, the card under the downloads leads to the design journeys */
+.finale .link-card { margin-top: 30px; }
 
 /* The journeys as two big pictures, their names on the picture. */
 .journeys-wrap { padding-block: 110px 80px; }
@@ -328,7 +339,6 @@ html.js .finale [data-rise] { opacity: var(--rise, 1); transform: translateY(cal
   html.js .words-text .w { color: var(--ink-lit); }
   .mq-col { animation: none; }
   .mq-pause { display: none; }
-  .jh-go svg { animation: none; }
   .journey > img { transition: none; }
 }
 

@@ -179,18 +179,7 @@ figcaption { font-size: 12px; color: var(--muted); text-align: center; }
 .end-icon { width: 64px; height: 64px; filter: drop-shadow(0 12px 24px var(--frame)); }
 .end h2 { margin: 22px 0 0; font-size: clamp(30px, 4.2vw, 44px); letter-spacing: -.025em; }
 .end p { max-width: 34ch; margin: 10px 0 0; color: var(--muted); font-size: 16px; line-height: 1.5; text-wrap: balance; }
-.end-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 28px; }
-.pill { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 23px;
-  font: 600 15px/1 var(--sans); color: var(--text); text-decoration: none; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 16%, transparent);
-  transition: transform 160ms ease, background-color 200ms ease, box-shadow 200ms ease; -webkit-tap-highlight-color: transparent; }
-.pill.primary { background: var(--text); color: var(--ground); box-shadow: 0 10px 24px -10px var(--frame); }
-.pill:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 30%, transparent); }
-.pill.primary:hover { box-shadow: 0 14px 30px -10px var(--frame); }
-.pill:active { transform: scale(.97); }
-.pill:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 75%, transparent); outline-offset: 3px; }
-.pill svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 160ms ease; }
-.pill:hover svg { transform: translateX(3px); }
-@media (max-width: 520px) { .end-actions { flex-direction: column; align-self: stretch; } .pill { width: 100%; } }
+.end .link-cards { margin-top: 28px; }
 
 a:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, transparent); outline-offset: 3px; border-radius: 4px; }
 
@@ -388,9 +377,17 @@ html:not(.js) .tag.after { right: 10px; }
   <img class="end-icon" src="../../img/viebbook-icon.svg" alt="" width="64" height="64">
   <h2>Und es geht weiter.</h2>
   <p>Jede neue Version kommt über die automatischen Updates direkt in die App.</p>
-  <div class="end-actions">
-    <a class="pill primary" href="https://github.com/AbbadonTRD/vieBook-Updater-W11/releases/latest">viebBook für Windows laden<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.4 6H10.2M6.9 2.7L10.2 6L6.9 9.3"/></svg></a>
-    <a class="pill" href="../macos/">Design Journey für macOS<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.4 6H10.2M6.9 2.7L10.2 6L6.9 9.3"/></svg></a>
+  <div class="link-cards">
+    <a class="link-card primary" href="https://github.com/AbbadonTRD/vieBook-Updater-W11/releases/latest">
+      <span class="lc-icons" aria-hidden="true"><img class="plate94" src="../../img/windows-icon-96.png" alt="" width="30" height="30"></span>
+      <span class="lc-text"><b>viebBook für Windows laden</b><small>Setup mit automatischen Updates</small></span>
+      <span class="lc-go" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6h8M6.8 2.8L10 6l-3.2 3.2"/></svg></span>
+    </a>
+    <a class="link-card" href="../macos/">
+      <span class="lc-icons" aria-hidden="true"><img src="../macos/img/app-icon.png" alt="" width="28" height="28"></span>
+      <span class="lc-text"><b>Design Journey für macOS</b><small>Nativ, durchscheinend, Systemschrift</small></span>
+      <span class="lc-go" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6h8M6.8 2.8L10 6l-3.2 3.2"/></svg></span>
+    </a>
   </div>
 </div></section>
 <footer class="site-foot inner">
