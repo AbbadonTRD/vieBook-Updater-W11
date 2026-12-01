@@ -230,7 +230,9 @@
   button.addEventListener("click", () => {
     paused = !paused;
     button.setAttribute("aria-pressed", String(paused));
-    button.textContent = paused ? "Bewegung fortsetzen" : "Bewegung anhalten";
+    const label = paused ? "Bewegung fortsetzen" : "Bewegung anhalten";
+    button.setAttribute("aria-label", label);
+    button.title = label;
     apply();
   });
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; apply(); }).observe(finale);

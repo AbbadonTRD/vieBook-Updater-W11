@@ -255,8 +255,35 @@ html.js .finale [data-rise] { opacity: var(--rise, 1); transform: translateY(cal
 .platforms li > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .platforms b { font-size: 17px; font-weight: 600; }
 .platforms small { font-size: 14px; color: var(--muted); }
-.mq-pause { margin-top: 20px; min-height: 44px; padding: 0 12px; border: 0; background: none; font: inherit; font-size: 13px; color: var(--muted); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-.mq-pause:hover { color: var(--text); }
+/* The pictures' motion can be paused from a small round button in the stage's upper corner, under the bar. */
+.mq-pause { position: absolute; z-index: 2; right: max(16px, env(safe-area-inset-right, 0px)); top: calc(56px + env(safe-area-inset-top, 0px) + 14px);
+  display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; color: var(--muted);
+  background: color-mix(in srgb, var(--canvas) 72%, transparent); box-shadow: inset 0 0 0 1px var(--line); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  transition: color 160ms ease, transform 160ms ease; -webkit-tap-highlight-color: transparent; }
+.mq-pause:hover, .mq-pause:focus-visible { color: var(--text); }
+.mq-pause:active { transform: scale(.94); }
+.mq-pause svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.mq-pause .mq-i-play { display: none; fill: currentColor; stroke-width: 1.2; }
+.mq-pause[aria-pressed="true"] .mq-i-pause { display: none; }
+.mq-pause[aria-pressed="true"] .mq-i-play { display: block; }
+
+/* The way on to the design journeys: a quiet glass pill under the downloads with both apps' icons, two lines and an
+   arrow that nods downwards now and then. */
+.journey-hint { display: inline-flex; align-items: center; gap: 12px; margin-top: 30px; padding: 8px 18px 8px 8px; border-radius: 999px; text-align: left;
+  background: color-mix(in srgb, var(--canvas) 66%, transparent); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 10%, transparent), 0 14px 34px -12px var(--shadow);
+  transition: box-shadow 240ms ease, translate 240ms var(--ease); -webkit-tap-highlight-color: transparent; }
+.journey-hint:hover, .journey-hint:focus-visible { translate: 0 -2px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 18%, transparent), 0 18px 40px -12px var(--shadow); }
+.journey-hint:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, transparent); outline-offset: 3px; }
+.jh-icons { display: flex; flex: none; }
+.jh-icons img { width: 30px; height: 30px; border-radius: 8px; box-shadow: 0 0 0 2px var(--canvas), 0 4px 10px var(--shadow); }
+.jh-icons img + img { margin-left: -9px; }
+.jh-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.jh-text small { font-size: 12px; color: var(--muted); }
+.jh-text b { font-size: 14px; font-weight: 600; letter-spacing: -.005em; color: var(--text); }
+.jh-arrow { flex: none; width: 14px; height: 14px; margin-left: 2px; fill: none; stroke: var(--text); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+  animation: jh-nod 2.6s cubic-bezier(.45, 0, .55, 1) infinite; }
+@keyframes jh-nod { 0%, 55%, 100% { transform: translateY(0); } 70% { transform: translateY(3px); } 85% { transform: translateY(0); } }
 
 /* The journeys as two big pictures, their names on the picture. */
 .journeys-wrap { padding-block: 110px 80px; }
@@ -290,6 +317,7 @@ html.js .finale [data-rise] { opacity: var(--rise, 1); transform: translateY(cal
   html.js .words-text .w { color: var(--ink-lit); }
   .mq-col { animation: none; }
   .mq-pause { display: none; }
+  .jh-arrow { animation: none; }
   .journey > img { transition: none; }
 }
 
