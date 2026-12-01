@@ -1,12 +1,12 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/public/hero-dark-round.png">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/public/hero-light-round.png">
-  <img alt="viebBook für Windows" src="docs/assets/public/hero-dark-round.png" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/public/hero-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/public/hero-light.png">
+  <img alt="viebBook für Windows" src="docs/assets/public/hero-dark.png" width="100%">
 </picture>
 
 <p align="center">
-  <a href="https://github.com/AbbadonTRD/vieBook-Updater-W11/releases/latest"><img alt="Herunterladen" src="https://img.shields.io/badge/herunterladen-viebBook--Setup-2E3850?style=flat-square"></a>
-  <a href="https://github.com/AbbadonTRD/vieBook-Updater-W11/discussions"><img alt="Diskussionen" src="https://img.shields.io/badge/fragen_%26_ideen-Diskussionen-2E3850?style=flat-square"></a>
+  <a href="https://github.com/AbbadonTRD/viebBook-Updater-W11/releases/latest"><img alt="Herunterladen" src="https://img.shields.io/badge/herunterladen-viebBook--Setup-2E3850?style=flat-square"></a>
+  <a href="https://github.com/AbbadonTRD/viebBook-Updater-W11/discussions"><img alt="Diskussionen" src="https://img.shields.io/badge/fragen_%26_ideen-Diskussionen-2E3850?style=flat-square"></a>
   <img alt="Windows 11" src="https://img.shields.io/badge/Windows-11-0078D4?style=flat-square">
 </p>
 
@@ -22,7 +22,7 @@ KI zum Lernen und der Verbindung zu deinem Handy.
 
 ## Installieren
 
-1. Lade **viebBook-Setup** aus der [neusten Version](https://github.com/AbbadonTRD/vieBook-Updater-W11/releases/latest)
+1. Lade **viebBook-Setup** aus der [neusten Version](https://github.com/AbbadonTRD/viebBook-Updater-W11/releases/latest)
    herunter.
 2. Öffne die Datei. Beim ersten Mal fragt Windows nach: wähle «Weitere Informationen» und dann «Trotzdem ausführen».
 3. Folge dem Setup. Beim ersten Start übernimmt viebBook deine Bücher. Halte beook dafür geschlossen.
@@ -41,7 +41,7 @@ Du brauchst:
 
 ## Fragen und Ideen
 
-Fragen, Ideen und Fehler gehören in die [Diskussionen](https://github.com/AbbadonTRD/vieBook-Updater-W11/discussions).
+Fragen, Ideen und Fehler gehören in die [Diskussionen](https://github.com/AbbadonTRD/viebBook-Updater-W11/discussions).
 Bei einem Fehler hilft deine viebBook-Version (Einstellungen › Über viebBook) und ein Screenshot.
 
 ## Deine Daten
