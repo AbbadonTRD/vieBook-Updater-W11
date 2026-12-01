@@ -29,8 +29,10 @@
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 64px; }
+/* Only the page itself clips sideways (it is the viewport's scroller): a clipping body or section between the cards
+   and the scroller makes Safari place stuck cards on the main thread, and they wobble while you scroll. */
 html { overflow-x: clip; }
-body { margin: 0; background: var(--canvas); color: var(--text); font: 15px/1.55 var(--font); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+body { margin: 0; background: var(--canvas); color: var(--text); font: 15px/1.55 var(--font); -webkit-font-smoothing: antialiased; }
 img { max-width: 100%; }
 ::selection { background: color-mix(in srgb, var(--accent) 28%, transparent); }
 html { scrollbar-color: color-mix(in srgb, var(--text) 26%, transparent) transparent; accent-color: var(--accent); }
@@ -168,7 +170,8 @@ main #funktionen.is-live[data-moment][data-moment] > .mo-pc__grid { grid-templat
 /* The stage (live, from 1024 px): the screen leads. It stands whole, with every corner showing, comes in tilted like the hero's rows and lies flat while the section holds (site.js). Each chapter's screen stands still and whole; a
    new one fades in with a short rise, nothing scales. The open chapter's line fills with the scroll. */
 main #funktionen.is-live[data-moment][data-moment] > .mo-pc__grid { overflow-x: visible; overflow-y: clip; }
-#funktionen { --edge: max(20px, (100vw - 1120px) / 2 + 20px); overflow-x: clip; }
+#funktionen { --edge: max(20px, (100vw - 1120px) / 2 + 20px); }
+#funktionen.is-live { overflow-x: clip; }
 #funktionen.is-live .mo-pc__visuals { width: min(100%, (100svh - var(--nav, 56px) - 120px) * 1600 / 1025); aspect-ratio: 1600 / 1025; max-height: none;
   justify-self: start; margin-left: 0; transform-origin: 0 50%; will-change: transform; }
 #funktionen.is-live .mo-pc__visual.mo-pc__visual--lit { aspect-ratio: auto; padding: 0; border-radius: 16px; overflow: hidden; background: var(--panel);

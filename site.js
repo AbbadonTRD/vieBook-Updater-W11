@@ -151,11 +151,17 @@
     root.style.setProperty("--list-tail", `${Math.max(0, Math.round(c.bottom - l.bottom))}px`);
   };
   new MutationObserver(() => requestAnimationFrame(room)).observe(root, { attributes: true, attributeFilter: ["class"] });
-  addEventListener("resize", room);
+
   room();
   document.fonts?.ready.then(room);
   root.querySelectorAll("img").forEach((img) => img.complete || img.addEventListener("load", cards, { once: true }));
-  addEventListener("resize", cards);
+  // Safari on a phone reports a resize whenever its bars slide in or out while you scroll; only a new width changes the
+  // cards and the stage, so only that measures again (measuring mid-scroll could nudge a stuck card).
+  let width = innerWidth;
+  addEventListener("resize", () => {
+    if (innerWidth === width && !root.classList.contains("is-live")) return;
+    width = innerWidth; cards(); room();
+  });
   new MutationObserver(cards).observe(root, { attributes: true, attributeFilter: ["class"] });
   cards();
   document.fonts?.ready.then(cards);
