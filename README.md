@@ -1,7 +1,7 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/public/hero-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/public/hero-light.png">
-  <img alt="viebBook für Windows" src="docs/assets/public/hero-dark.png" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/public/hero-dark-round.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/public/hero-light-round.png">
+  <img alt="viebBook für Windows" src="docs/assets/public/hero-dark-round.png" width="100%">
 </picture>
 
 <p align="center">
