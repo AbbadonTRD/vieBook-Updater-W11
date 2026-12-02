@@ -1,0 +1,51 @@
+title: "Kurz, worum es geht"
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke, dass du fragst oder einen Fehler meldest. Je genauer du beschreibst, was passiert ist, desto schneller gibt es eine Antwort.
+
+        Bitte keine Buchseiten, Lösungen, Pairing-Codes oder Zugangsdaten posten.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Worum geht es?
+      options:
+        - Eine Frage
+        - Hilfe beim Installieren oder Aktualisieren
+        - Ein Fehler
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Deine Version
+      description: Zu finden unter Einstellungen › Über viebBook.
+      placeholder: "2.8.6"
+    validations:
+      required: false
+  - type: dropdown
+    id: windows
+    attributes:
+      label: Windows
+      options:
+        - Windows 11
+        - Windows 10
+        - Weiss ich nicht
+    validations:
+      required: false
+  - type: textarea
+    id: what
+    attributes:
+      label: Was hast du gemacht oder was möchtest du wissen?
+      placeholder: "Ich habe ein Buch geöffnet und dann …"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Was hast du erwartet, und was ist passiert?
+      description: Nur bei Fehlern. Ein Screenshot hilft, du kannst ihn hier hineinziehen.
+    validations:
+      required: false
