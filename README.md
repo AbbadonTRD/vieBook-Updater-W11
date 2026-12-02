@@ -7,8 +7,13 @@
 <p align="center">
   <a href="https://github.com/AbbadonTRD/viebBook-Updater-W11/releases/latest"><img alt="Herunterladen" src="https://img.shields.io/badge/herunterladen-viebBook--Setup-2E3850?style=flat-square"></a>
   <a href="https://github.com/AbbadonTRD/viebBook-Updater-W11/discussions"><img alt="Diskussionen" src="https://img.shields.io/badge/fragen_%26_ideen-Diskussionen-2E3850?style=flat-square"></a>
+  <a href="https://abbadontrd.github.io/viebBook-Updater-W11/"><img alt="Website" src="https://img.shields.io/badge/website-viebBook-2E3850?style=flat-square"></a>
   <img alt="Windows 11" src="https://img.shields.io/badge/Windows-11-0078D4?style=flat-square">
 </p>
+
+> [!IMPORTANT]
+> Unter Windows heisst viebBook jetzt **wiebBook**. Das W steht für Windows. Es ist dieselbe App wie viebBook auf
+> Mac und Android, mit deinen Büchern, Lernsets und Updates, nur optimiert und nativ für Windows.
 
 viebBook bringt deine beook-Bücher, Aufgaben und Notizen in einen schnellen Reader für Windows, mit Lernsets, einer
 KI zum Lernen und der Verbindung zu deinem Handy.
