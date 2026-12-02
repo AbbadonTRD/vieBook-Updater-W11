@@ -1,0 +1,17 @@
+title: "Wie ich mit wiebBook lerne"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Zeig, wie du mit wiebBook lernst: deine Lernsets, deine Notizen, dein Ablauf.
+
+        Einen Fehler gefunden? Melde ihn am besten als [Issue](https://github.com/AbbadonTRD/viebBook-Updater-W11/issues/new): oben auf «Issues» klicken, dann «New issue». Fragen und Ideen passen hier in die Diskussionen.
+
+        Bitte keine Buchseiten, Lösungen, Pairing-Codes oder Zugangsdaten posten.
+  - type: textarea
+    id: show
+    attributes:
+      label: Was möchtest du zeigen?
+      description: Screenshots kannst du hier hineinziehen. Achte darauf, dass keine Buchseiten oder Namen zu sehen sind.
+    validations:
+      required: true

@@ -1,0 +1,24 @@
+title: "Kurz, was du dir wünschst"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke für deine Idee. Beschreib, was dir fehlt und wobei es dir beim Lernen helfen würde.
+
+        Einen Fehler gefunden? Melde ihn am besten als [Issue](https://github.com/AbbadonTRD/viebBook-Updater-W11/issues/new): oben auf «Issues» klicken, dann «New issue». Fragen und Ideen passen hier in die Diskussionen.
+
+        Bitte keine Buchseiten, Lösungen, Pairing-Codes oder Zugangsdaten posten.
+  - type: textarea
+    id: idea
+    attributes:
+      label: Deine Idee
+      placeholder: "Ich hätte gern …"
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Wobei hilft sie dir?
+      placeholder: "Damit könnte ich …"
+    validations:
+      required: false
