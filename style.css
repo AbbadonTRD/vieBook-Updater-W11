@@ -1,20 +1,21 @@
 /* viebBook site: what every platform shares (mac/Sources/ViebBookApp/Theme.swift): canvas, panel, tile, text, muted
    text, hairlines and the indigo accent, light and dark following the system. No metal (that is viebBook for Windows),
    nothing from NEVER.md. */
-/* Geist (OFL, fonts/OFL.txt), served from this site: no font request leaves for another host. */
-@font-face { font-family: "Geist"; font-style: normal; font-weight: 100 900; font-display: swap;
-  src: url(fonts/geist-latin-wght-normal.woff2) format("woff2-variations");
+/* Hanken Grotesk (OFL, fonts/OFL.txt), the free neo-grotesk closest to Alliance No.1, served from this site: no font
+   request leaves for another host. */
+@font-face { font-family: "Hanken Grotesk"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url(fonts/hanken-grotesk-latin-wght-normal.woff2) format("woff2-variations");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: "Geist"; font-style: normal; font-weight: 100 900; font-display: swap;
-  src: url(fonts/geist-latin-ext-wght-normal.woff2) format("woff2-variations");
+@font-face { font-family: "Hanken Grotesk"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url(fonts/hanken-grotesk-latin-ext-wght-normal.woff2) format("woff2-variations");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 :root {
   --canvas: #FAFAFC; --panel: #F0F0F4; --raised: #FFFFFF; --tile: #E4E4ED; --text: #25252A; --muted: #686873;
   --line: rgba(37, 37, 42, .09); --track: rgba(37, 37, 42, .12); --accent: #5557C8; --on-accent: #FFFFFF;
   --shadow: rgba(18, 18, 24, .16); --raised-shadow: 0 1px 2px rgba(18, 18, 24, .10), 0 2px 6px rgba(18, 18, 24, .06);
   --metal-silver: #DADAE2;
-  --font: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --display: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
   --ease: cubic-bezier(.2, .7, .2, 1);
   color-scheme: light;
 }
@@ -82,9 +83,9 @@ a:focus-visible, input:focus-visible + label { outline: 2px solid color-mix(in s
   -webkit-mask: linear-gradient(90deg, transparent, #000 14%, #000 62%, transparent 94%), linear-gradient(transparent, #000 18%, #000 78%, transparent);
   -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 14%, #000 62%, transparent 94%), linear-gradient(transparent, #000 18%, #000 78%, transparent); mask-composite: intersect; }
 .parallax-head .lead { font-size: 19px; }
-h1 { margin: 0; max-width: 17ch; font: 700 clamp(38px, 5.6vw, 72px)/1.02 var(--display); letter-spacing: -.035em; text-wrap: balance; }
+h1 { margin: 0; max-width: 11.8em; font: 700 clamp(38px, 5.6vw, 72px)/1.02 var(--display); letter-spacing: -.035em; text-wrap: balance; }
 h2 { margin: 0; font: 700 clamp(32px, 4.2vw, 56px)/1.04 var(--display); letter-spacing: -.03em; text-wrap: balance; }
-.lead { max-width: 58ch; margin: 18px 0 0; color: var(--muted); font-size: 17px; line-height: 1.55; text-wrap: pretty; }
+.lead { max-width: 38.5em; margin: 18px 0 0; color: var(--muted); font-size: 17px; line-height: 1.55; text-wrap: pretty; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
 
 /* site.js writes the block's and the rows' transforms directly. Each row is its own layer, so sliding it only moves

@@ -3,20 +3,21 @@
 /* viebBook site: what every platform shares (mac/Sources/ViebBookApp/Theme.swift): canvas, panel, tile, text, muted
    text, hairlines and the indigo accent, light and dark following the system. No metal (that is viebBook for Windows),
    nothing from NEVER.md. */
-/* Geist (OFL, fonts/OFL.txt), served from this site: no font request leaves for another host. */
-@font-face { font-family: "Geist"; font-style: normal; font-weight: 100 900; font-display: swap;
-  src: url(fonts/geist-latin-wght-normal.woff2) format("woff2-variations");
+/* Hanken Grotesk (OFL, fonts/OFL.txt), the free neo-grotesk closest to Alliance No.1, served from this site: no font
+   request leaves for another host. */
+@font-face { font-family: "Hanken Grotesk"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url(fonts/hanken-grotesk-latin-wght-normal.woff2) format("woff2-variations");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: "Geist"; font-style: normal; font-weight: 100 900; font-display: swap;
-  src: url(fonts/geist-latin-ext-wght-normal.woff2) format("woff2-variations");
+@font-face { font-family: "Hanken Grotesk"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url(fonts/hanken-grotesk-latin-ext-wght-normal.woff2) format("woff2-variations");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 :root {
   --canvas: #FAFAFC; --panel: #F0F0F4; --raised: #FFFFFF; --tile: #E4E4ED; --text: #25252A; --muted: #686873;
   --line: rgba(37, 37, 42, .09); --track: rgba(37, 37, 42, .12); --accent: #5557C8; --on-accent: #FFFFFF;
   --shadow: rgba(18, 18, 24, .16); --raised-shadow: 0 1px 2px rgba(18, 18, 24, .10), 0 2px 6px rgba(18, 18, 24, .06);
   --metal-silver: #DADAE2;
-  --font: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --display: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
   --ease: cubic-bezier(.2, .7, .2, 1);
   color-scheme: light;
 }
@@ -36,7 +37,7 @@
 .icon.chev { width: 7px; height: 12px; --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 12'%3E%3Cpath d='M1.2 1.2L5.8 6L1.2 10.8' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 /* The bar: frosted canvas like the app's toolbar. */
 /* The bar and the footer keep the site's type on the journeys too, which set their platform's own font. */
-.site-bar, .site-foot { font-family: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif; }
+.site-bar, .site-foot { font-family: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif; }
 .site-bar { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--canvas) 78%, transparent); -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6); border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top, 0px); }
 .site-bar .inner { height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; }
