@@ -135,21 +135,21 @@ h2 { margin: 0; font: 700 clamp(32px, 4.2vw, 56px)/1.04 var(--display); letter-s
    without the pair leaning to the right. */
 #funktionen { --grow: clamp(0px, (100vw - 1120px) / 2 - 48px, 200px); }
 main #funktionen.is-live[data-moment][data-moment] > .mo-pc__grid { grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); align-items: center; align-content: center;
-  max-width: calc(1120px + 2 * var(--grow)); }
+  max-width: calc(1120px + 2 * var(--grow)); padding-top: calc(var(--nav, 56px) + clamp(12px, 3svh, 40px)); padding-bottom: clamp(12px, 3svh, 40px); }
 #funktionen.is-live .mo-pc__visuals { aspect-ratio: 16 / 11; max-height: calc(100svh - 160px); }
 /* Eight chapters (data-hold="3"): the stage holds for three screens, about a third of a screen of scroll per
    chapter. The titles carry no browser margin, so the closed chapters stay one compact line each. */
 .features .mo-pc__step h3 { margin: 0; }
-@media (max-height: 800px) {
-  .features.is-live .mo-pc__step h3 { font-size: 19px; }
-  .features.is-live .mo-pc__steps { gap: 8px; }
-  .features.is-live .mo-pc__step { padding-block: 2px; }
-  .features.is-live h2 { font-size: clamp(30px, 3.4vw, 44px); }
-  .features.is-live .mo-pc__text { gap: 20px; }
-}
+/* While pinned, the words scale with the window's height, so the heading and all eight chapters always fit between
+   the bar and the window's foot, on a short laptop screen as on a tall monitor. */
+.features.is-live h2 { font-size: clamp(28px, min(4.2vw, 6.2svh), 56px); }
+.features.is-live .mo-pc__text { gap: clamp(14px, 3.2svh, 32px); }
+.features.is-live .mo-pc__steps { gap: clamp(4px, 1.3svh, 18px); }
+.features.is-live .mo-pc__step h3 { font-size: clamp(16px, min(1.8vw, 2.7svh), 24px); }
+.features.is-live .mo-pc__step p { font-size: clamp(13.5px, 2.05svh, 16px); }
 .features .mo-pc__step p { margin: 0; }
 .features .mo-pc__steps { gap: 18px; }
-.features.is-live .mo-pc__step { padding-block: 6px; }
+.features.is-live .mo-pc__step { padding-block: clamp(1px, .6svh, 6px); }
 .features.is-live .mo-pc__visual > picture { display: contents; }
 .features.is-live .mo-pc__visual--lit img { height: auto; }
 
@@ -173,7 +173,7 @@ main #funktionen.is-live[data-moment][data-moment] > .mo-pc__grid { grid-templat
 main #funktionen.is-live[data-moment][data-moment] > .mo-pc__grid { overflow-x: visible; overflow-y: clip; }
 #funktionen { --edge: max(20px, (100vw - 1120px) / 2 + 20px); }
 #funktionen.is-live { overflow-x: clip; }
-#funktionen.is-live .mo-pc__visuals { width: min(100%, (100svh - var(--nav, 56px) - 120px) * 1600 / 1025); aspect-ratio: 1600 / 1025; max-height: none;
+#funktionen.is-live .mo-pc__visuals { width: min(100%, (100svh - var(--nav, 56px) - 2 * clamp(12px, 3svh, 40px) - 24px) * 1600 / 1025); aspect-ratio: 1600 / 1025; max-height: none;
   justify-self: start; margin-left: 0; transform-origin: 0 50%; will-change: transform; }
 #funktionen.is-live .mo-pc__visual.mo-pc__visual--lit { aspect-ratio: auto; padding: 0; border-radius: 16px; overflow: hidden; background: var(--panel);
   box-shadow: 0 0 0 1px var(--line), 0 50px 90px -30px var(--shadow), 0 14px 30px -12px var(--shadow);
@@ -190,7 +190,8 @@ main #funktionen.is-live[data-moment][data-moment] > .mo-pc__grid { overflow-x: 
    row, so the list's last line never moves; the screen's bottom edge sits on that line. */
 #funktionen.is-live .mo-pc__step p > .mo-pc__p-in { transition: min-height 420ms cubic-bezier(.2, .7, .2, 1); }
 #funktionen.is-live .mo-pc__step.is-on p > .mo-pc__p-in { min-height: var(--p-max, 0px); }
-#funktionen.is-live .mo-pc__visuals { align-self: end; margin-bottom: var(--list-tail, 0px); max-width: calc(var(--list-h, 100svh) * 1600 / 1025); }
+/* The screen stands in the middle of the window's height, beside the chapters. */
+#funktionen.is-live .mo-pc__visuals { align-self: center; margin-bottom: 0; }
 #funktionen.is-live .mo-pc__step { position: relative; }
 #funktionen.is-live .mo-pc__step.is-on { border-left-color: var(--line); }
 #funktionen.is-live .mo-pc__step::after { content: ""; position: absolute; left: -2px; top: 0; bottom: 0; width: 2px; background: var(--accent);
